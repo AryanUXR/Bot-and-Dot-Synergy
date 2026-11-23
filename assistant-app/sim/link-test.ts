@@ -22,6 +22,8 @@ ok(check("The site lists 1,234 open roles [Link: example.org].").issues.length =
 ok(check("The site lists 4,321 open roles [Link: example.org].").issues.length === 1, "figure not on the page is flagged");
 ok(check("Fees rose 45% [Link: example.org].").issues.length === 0, "page percentage passes");
 ok(makeChecker(FACTS)("The site lists 1,234 roles [Link: example.org].").issues.length === 1, "no page read: flagged");
+ok(check("The plan aims to place 1,234 people [Doc: plan.docx].").issues.length === 0, "file figure with [Doc] passes");
+ok(check("The plan aims to place 9,999 people [Doc: plan.docx].").issues.length === 1, "figure not in the file is flagged");
 ok(check("Interns get ₹9,000 a month under the PM Internship Scheme [F133].").issues.length === 0, "PMIS fact passes");
 ok(check("Call the PMIS helpline on 1800 11 6090 [F137].").issues.length === 0, "helpline number passes");
 console.log(fail ? `${fail} failed` : "all passed");

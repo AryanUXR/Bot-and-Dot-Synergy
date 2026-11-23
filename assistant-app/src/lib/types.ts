@@ -101,9 +101,10 @@ export type AssetKind = keyof Omit<Assets, "photos">;
 export type UiPart =
   | { type: "text"; text: string }
   | { type: "thinking"; text: string; seconds?: number }
-  | { type: "tool"; id: string; name: string; status: "running" | "done" | "error"; summary?: string; asset?: AssetKind };
+  | { type: "tool"; id: string; name: string; status: "running" | "done" | "error"; summary?: string; asset?: AssetKind }
+  | { type: "file"; name: string; kind: "pdf" | "doc" | "sheet" | "text" | "image"; pages?: number };
 
-export interface UiMessage { id: string; role: "user" | "assistant"; parts: UiPart[]; at: number }
+export interface UiMessage { id: string; role: "user" | "assistant"; parts: UiPart[]; at: number; feedback?: "up" | "down" }
 
 export interface ProjectSummary { id: string; title: string; updated_at: number; colour?: Colour; has: AssetKind[] }
 
@@ -121,6 +122,7 @@ export interface Project {
   note?: string; // what the reply checker corrected last turn, passed to the model with the next message
   journey?: import("./journey").JourneySignals; // what the person knows and wants (lib/journey.ts)
   journey_view?: import("./journey").Journey; // the stage, its criteria and suggested replies, for the UI
+  docs?: { name: string; text: string; at: number }[]; // documents the person attached, for checking figures cited [Doc: ...]
   links?: { url: string; domain: string; title?: string; text: string; fetched_at: number }[]; // web pages read in this chat (read_link), for checking figures cited [Link: ...]
 }
 

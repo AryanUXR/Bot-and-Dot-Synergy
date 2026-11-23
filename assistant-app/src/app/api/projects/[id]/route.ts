@@ -1,5 +1,5 @@
 import { session } from "@/lib/session";
-import { deleteProject, getProject, photoRefs, saveProject } from "@/lib/store";
+import { deleteProject, getProject, kvGet, photoRefs, saveProject } from "@/lib/store";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -17,6 +17,8 @@ export async function GET(_: Request, { params }: Ctx) {
   const { transcript: _t, ...rest } = r.p; // eslint-disable-line @typescript-eslint/no-unused-vars
   rest.assets = { ...rest.assets, photos: await photoRefs(r.p) };
   if (rest.assets.bot) rest.assets.bot = { ...rest.assets.bot, prompt: undefined };
+  const votes = JSON.parse((await kvGet(`fb:${r.p.id}`).catch(() => null)) ?? "{}") as Record<string, "up" | "down">;
+  rest.ui = rest.ui.map((m) => (votes[m.id] ? { ...m, feedback: votes[m.id] } : m));
   return Response.json({ project: rest });
 }
 

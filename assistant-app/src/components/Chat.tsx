@@ -7,7 +7,7 @@ import clsx from "clsx";
 import {
   ArrowUp, Square, Sparkles, Check, Copy, ChevronRight, Loader2, AlertCircle, ArrowDown, CornerDownRight,
   Map as MapIcon, Users, FileText, Layers, Phone, Gauge, BookOpen, Target, PenLine, Hammer,
-  Landmark, HeartHandshake, Wrench, Compass, ArrowRight,
+  Landmark, HeartHandshake, Wrench, Compass, ArrowRight, Paperclip, FileSpreadsheet, Image as ImageIcon, X,
 } from "lucide-react";
 import type { AssetKind, ProjectSummary, UiMessage, UiPart } from "@/lib/types";
 import { TOOL_LABEL } from "./useAssistant";
@@ -30,7 +30,7 @@ const ROLES = [
 ];
 
 export function EmptyState({ name, onPick, onSend, onStop, streaming, latest, onOpenLatest }: {
-  name: string | null; onPick: (t: string) => void; onSend: (t: string) => void; onStop: () => void; streaming: boolean;
+  name: string | null; onPick: (t: string) => void; onSend: (t: string, files?: Attachment[]) => void; onStop: () => void; streaming: boolean;
   latest?: ProjectSummary | null; onOpenLatest?: (id: string) => void;
 }) {
   const first = name?.split(" ")[0];
@@ -146,11 +146,12 @@ const SOURCE_NAMES: Record<string, string> = {
   DS: "Blue Dots documentation site",
   PMIS: "PM Internship Scheme portal and FAQs (Ministry of Corporate Affairs)",
   Link: "Web page you shared",
+  Doc: "File you attached",
 };
-const SOURCE_RE = /\s?[[(]((?:KD|GZ|PQ|DS|PMIS|Link)\b[^\])]{0,60})[\])]/g;
+const SOURCE_RE = /\s?[[(]((?:KD|GZ|PQ|DS|PMIS|Link|Doc)\b[^\])]{0,80})[\])]/g;
 function sourceTitle(tag: string) {
-  return tag.split(/[;,] (?=KD|GZ|PQ|DS|PMIS|Link)/).map((t) => {
-    const key = t.trim().match(/^(PMIS|Link|KD|GZ|PQ|DS)/)?.[1] ?? t.trim().slice(0, 2);
+  return tag.split(/[;,] (?=KD|GZ|PQ|DS|PMIS|Link|Doc)/).map((t) => {
+    const key = t.trim().match(/^(PMIS|Link|Doc|KD|GZ|PQ|DS)/)?.[1] ?? t.trim().slice(0, 2);
     const rest = t.trim().slice(key.length).replace(/^:\s*/, "").trim();
     return `${SOURCE_NAMES[key] ?? key}${rest ? `, ${rest.replace(/^p\.\s?(\S*[–-]\S*)/, "pages $1").replace(/^p\./, "page ").replace(/^slide\s(\S*[–-])/, "slides $1")}` : ""}`;
   }).join("; ");
@@ -215,7 +216,38 @@ function SmoothMarkdown({ text, animate, caret }: { text: string; animate: boole
   return <div className={clsx("prose-chat my-1.5", (caret || !s.done) && "caret")}><Markdown text={s.text} /></div>;
 }
 
-function AssistantMessage({ m, live, onOpen }: { m: UiMessage; live: boolean; onOpen: (k: AssetKind) => void }) {
+// 👍🏾 / 👎🏽 on an answer. Saved per answer; tapping the same one again clears it.
+function Feedback({ projectId, m, latest }: { projectId: string; m: UiMessage; latest: boolean }) {
+  const [vote, setVote] = useState(m.feedback ?? null);
+  const [thanks, setThanks] = useState(false);
+  const cast = (v: "up" | "down") => {
+    const next = vote === v ? null : v;
+    const before = vote;
+    setVote(next);
+    setThanks(!!next);
+    if (next) setTimeout(() => setThanks(false), 2200);
+    fetch(`/api/projects/${projectId}/feedback`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messageId: m.id, value: next }) })
+      .then((r) => { if (!r.ok) throw new Error(); })
+      .catch(() => { setVote(before); setThanks(false); });
+  };
+  const btn = (v: "up" | "down", emoji: string, label: string) => (
+    <button type="button" aria-label={label} aria-pressed={vote === v} title={label} onClick={() => cast(v)}
+      className={`grid h-7 w-7 place-items-center rounded-[6px] text-[15px] leading-none transition-[background-color,opacity,filter] ${
+        vote === v ? "bg-wash opacity-100" : vote ? "opacity-40 grayscale hover:opacity-80 hover:grayscale-0" : "opacity-70 hover:bg-hover hover:opacity-100"}`}>
+      <span aria-hidden>{emoji}</span>
+    </button>
+  );
+  return (
+    <div role="group" aria-label="Was this answer useful?" className={`flex items-center gap-0.5 ${latest || vote ? "" : "opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100"}`}>
+      {latest && !vote && <span className="mr-1.5 text-[12.5px] text-faint">Was this useful?</span>}
+      {btn("up", "👍🏾", "Useful")}
+      {btn("down", "👎🏽", "Not useful")}
+      <span aria-live="polite" className="ml-1.5 text-[12.5px] text-faint">{thanks ? "Thanks for telling us" : ""}</span>
+    </div>
+  );
+}
+
+function AssistantMessage({ m, live, onOpen, projectId, latest }: { m: UiMessage; live: boolean; onOpen: (k: AssetKind) => void; projectId?: string; latest: boolean }) {
   const [copied, setCopied] = useState(false);
   // Animate only messages that were streaming while on screen, not ones loaded from history.
   const animated = useRef(live);
@@ -230,14 +262,16 @@ function AssistantMessage({ m, live, onOpen }: { m: UiMessage; live: boolean; on
       {m.parts.map((p, i) => {
         if (p.type === "thinking") return <Thinking key={i} part={p} live={live && i === lastIdx} />;
         if (p.type === "tool") return <ToolRow key={p.id} part={p} onOpen={onOpen} />;
+        if (p.type !== "text") return null;
         return <SmoothMarkdown key={i} text={p.text} animate={animated.current} caret={live && i === lastIdx} />;
       })}
       {!live && text && (
-        <div className="mt-1 flex h-6 items-center opacity-0 transition-opacity group-hover:opacity-100">
+        <div className="mt-1.5 flex h-7 items-center gap-1">
           <button aria-label="Copy" onClick={() => { navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1400); }}
-            className="-ml-1 grid h-6 w-6 place-items-center rounded-[4px] text-faint hover:bg-hover hover:text-muted">
+            className="-ml-1 grid h-7 w-7 place-items-center rounded-[6px] text-faint opacity-0 transition-opacity hover:bg-hover hover:text-muted focus-visible:opacity-100 group-hover:opacity-100">
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </button>
+          {projectId && <Feedback key={m.id} projectId={projectId} m={m} latest={latest} />}
         </div>
       )}
       </div>
@@ -246,17 +280,93 @@ function AssistantMessage({ m, live, onOpen }: { m: UiMessage; live: boolean; on
 }
 
 function UserMessage({ m }: { m: UiMessage }) {
-  const text = (m.parts[0] as { text: string })?.text ?? "";
+  const text = m.parts.filter((p) => p.type === "text").map((p) => (p as { text: string }).text).join("\n");
+  const files = m.parts.filter((p): p is Extract<UiPart, { type: "file" }> => p.type === "file");
   return (
-    <div className="flex justify-end">
-      <div className="max-w-[85%] whitespace-pre-wrap rounded-[12px] border border-line-2 bg-wash px-3.5 py-2 text-[16px] leading-relaxed text-ink">{text}</div>
+    <div className="flex flex-col items-end gap-1.5">
+      {files.length > 0 && (
+        <ul aria-label="Attached files" className="flex max-w-[85%] flex-wrap justify-end gap-1.5">
+          {files.map((f, i) => <li key={i}><FileChip name={f.name} kind={f.kind} pages={f.pages} /></li>)}
+        </ul>
+      )}
+      {text && <div className="max-w-[85%] whitespace-pre-wrap rounded-[12px] border border-line-2 bg-wash px-3.5 py-2 text-[16px] leading-relaxed text-ink">{text}</div>}
     </div>
   );
 }
 
-export function Messages({ ui, streaming, onOpen, error, onRetry, options = [], onPick }: {
+// ---- Attachments ---------------------------------------------------------------------------
+type FileKind = Extract<UiPart, { type: "file" }>["kind"];
+export type Attachment = { key: string; name: string; kind: FileKind; status: "uploading" | "ready" | "error"; id?: string; pages?: number; truncated?: boolean; error?: string };
+const ACCEPT = ".pdf,.docx,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp,.gif";
+const KIND_OF: Record<string, FileKind> = { pdf: "pdf", docx: "doc", xlsx: "sheet", csv: "sheet", txt: "text", md: "text", png: "image", jpg: "image", jpeg: "image", webp: "image", gif: "image" };
+const KIND_LABEL: Record<FileKind, string> = { pdf: "PDF", doc: "Word", sheet: "Spreadsheet", text: "Text", image: "Image" };
+const MAX_FILES = 5;
+const MAX_MB = 4;
+
+function FileChip({ name, kind, pages, status = "ready", error, truncated, onRemove }: {
+  name: string; kind: FileKind; pages?: number; status?: Attachment["status"]; error?: string; truncated?: boolean; onRemove?: () => void;
+}) {
+  const Icon = kind === "sheet" ? FileSpreadsheet : kind === "image" ? ImageIcon : FileText;
+  const meta = status === "uploading" ? "Reading…" : status === "error" ? error : [KIND_LABEL[kind], pages ? `${pages} page${pages === 1 ? "" : "s"}` : "", truncated ? "first part only" : ""].filter(Boolean).join(" · ");
+  return (
+    <div title={status === "error" ? error : name} className={clsx("flex h-11 max-w-[260px] items-center gap-2.5 rounded-[10px] border bg-panel pl-2 pr-1.5",
+      status === "error" ? "border-bad/40" : "border-line-2")}>
+      <span className={clsx("grid h-7 w-7 shrink-0 place-items-center rounded-[7px]", status === "error" ? "bg-bad-soft text-bad" : "bg-brand-soft text-brand")}>
+        {status === "uploading" ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : status === "error" ? <AlertCircle className="h-3.5 w-3.5" aria-hidden /> : <Icon className="h-3.5 w-3.5" aria-hidden />}
+      </span>
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="block truncate text-[13px] font-medium text-ink">{name}</span>
+        <span className={clsx("block truncate text-[11.5px]", status === "error" ? "text-bad" : "text-faint")}>{meta}</span>
+      </span>
+      {onRemove && (
+        <button type="button" onClick={onRemove} aria-label={`Remove ${name}`}
+          className="grid h-6 w-6 shrink-0 place-items-center rounded-[5px] text-faint hover:bg-hover hover:text-ink">
+          <X className="h-3.5 w-3.5" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+function useAttachments() {
+  const [files, setFiles] = useState<Attachment[]>([]);
+  const [notice, setNotice] = useState("");
+  const count = useRef(0);
+  count.current = files.length;
+  const add = (list: FileList | File[]) => {
+    const incoming = Array.from(list);
+    if (!incoming.length) return;
+    const room = MAX_FILES - count.current;
+    if (room <= 0) { setNotice(`You can attach up to ${MAX_FILES} files to one message.`); return; }
+    setNotice(incoming.length > room ? `Only the first ${room} file${room === 1 ? " was" : "s were"} added (up to ${MAX_FILES} a message).` : "");
+    const next: Attachment[] = incoming.slice(0, room).map((f) => {
+      const kind = KIND_OF[f.name.toLowerCase().split(".").pop() ?? ""];
+      const key = Math.random().toString(36).slice(2);
+      const name = f.name || "pasted-image.png";
+      if (!kind) return { key, name, kind: "text", status: "error", error: "Not a supported file type" };
+      if (f.size > MAX_MB * 1024 * 1024) return { key, name, kind, status: "error", error: `Over ${MAX_MB} MB` };
+      const body = new FormData();
+      body.append("file", f, name);
+      fetch("/api/upload", { method: "POST", body })
+        .then(async (r) => {
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(j.error ?? "Couldn't read this file");
+          setFiles((c) => c.map((x) => (x.key === key ? { ...x, status: "ready", id: j.id, pages: j.pages, truncated: j.truncated } : x)));
+        })
+        .catch((e: Error) => setFiles((c) => c.map((x) => (x.key === key ? { ...x, status: "error", error: e.message } : x))));
+      return { key, name, kind, status: "uploading" };
+    });
+    count.current += next.length;
+    setFiles((cur) => [...cur, ...next]);
+  };
+  const remove = (key: string) => { setFiles((c) => c.filter((x) => x.key !== key)); setNotice(""); };
+  const clear = () => { setFiles([]); setNotice(""); };
+  return { files, add, remove, clear, notice };
+}
+
+export function Messages({ ui, streaming, onOpen, error, onRetry, options = [], onPick, projectId }: {
   ui: UiMessage[]; streaming: boolean; onOpen: (k: AssetKind) => void; error: string | null; onRetry: () => void;
-  options?: string[]; onPick?: (text: string) => void;
+  options?: string[]; onPick?: (text: string) => void; projectId?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -288,7 +398,7 @@ export function Messages({ ui, streaming, onOpen, error, onRetry, options = [], 
         <div className="mx-auto flex w-full max-w-[680px] flex-col gap-6 px-6 pb-8 pt-6">
           {ui.map((m, i) => (
             <div key={m.id}>
-              {m.role === "user" ? <UserMessage m={m} /> : <AssistantMessage m={m} live={streaming && i === ui.length - 1} onOpen={onOpen} />}
+              {m.role === "user" ? <UserMessage m={m} /> : <AssistantMessage m={m} live={streaming && i === ui.length - 1} onOpen={onOpen} projectId={streaming && i === ui.length - 1 ? undefined : projectId} latest={i === ui.length - 1} />}
             </div>
           ))}
           {!streaming && !error && options.length > 0 && onPick && ui[ui.length - 1]?.role === "assistant" && (
@@ -330,11 +440,26 @@ const MODES = [
 const MODE_PREFIX: Record<string, string> = { ask: "", fit: "Check whether this fits Blue Dots: ", brief: "Help me shape this into a brief and personas: ", build: "Build a bot and a dot map for: " };
 
 export function Composer({ onSend, onStop, streaming, autoFocus, placeholder, hero }: {
-  onSend: (t: string) => void; onStop: () => void; streaming: boolean; autoFocus?: boolean; placeholder?: string; hero?: boolean;
+  onSend: (t: string, files?: Attachment[]) => void; onStop: () => void; streaming: boolean; autoFocus?: boolean; placeholder?: string; hero?: boolean;
 }) {
   const [mode, setMode] = useState<string>("ask");
   const [text, setText] = useState("");
   const ta = useRef<HTMLTextAreaElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const att = useAttachments();
+  // Drag files anywhere onto the page to attach them, like Claude.
+  const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    let depth = 0;
+    const hasFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes("Files");
+    const enter = (e: DragEvent) => { if (!hasFiles(e)) return; e.preventDefault(); depth++; setDragging(true); };
+    const over = (e: DragEvent) => { if (hasFiles(e)) e.preventDefault(); };
+    const leave = (e: DragEvent) => { if (!hasFiles(e)) return; depth = Math.max(0, depth - 1); if (!depth) setDragging(false); };
+    const drop = (e: DragEvent) => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; setDragging(false); if (e.dataTransfer?.files.length) { att.add(e.dataTransfer.files); ta.current?.focus(); } };
+    window.addEventListener("dragenter", enter); window.addEventListener("dragover", over);
+    window.addEventListener("dragleave", leave); window.addEventListener("drop", drop);
+    return () => { window.removeEventListener("dragenter", enter); window.removeEventListener("dragover", over); window.removeEventListener("dragleave", leave); window.removeEventListener("drop", drop); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => { const el = ta.current; if (!el) return; el.style.height = "0px"; el.style.height = Math.min(el.scrollHeight, 220) + "px"; }, [text]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -343,18 +468,44 @@ export function Composer({ onSend, onStop, streaming, autoFocus, placeholder, he
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  const submit = () => { if (!text.trim() || streaming) return; onSend(hero ? MODE_PREFIX[mode] + text : text); setText(""); };
-  const can = text.trim().length > 0;
+  const ready = att.files.filter((f) => f.status === "ready");
+  const uploading = att.files.some((f) => f.status === "uploading");
+  const can = (text.trim().length > 0 || ready.length > 0) && !uploading;
+  const submit = () => {
+    if (!can || streaming) return;
+    onSend(hero && text.trim() ? MODE_PREFIX[mode] + text : text, ready);
+    setText(""); att.clear();
+  };
   const hint = hero ? MODES.find((m) => m.id === mode)!.hint : placeholder ?? "Reply, or ask for a change…";
   return (
     <div className={clsx("mx-auto w-full", hero ? "" : "max-w-[720px] px-6 pb-4")}>
-      <div className={clsx("composer-lit flex flex-col rounded-[14px] border border-line-2 bg-panel/90 shadow-composer transition-colors focus-within:border-brand-line", hero && "min-h-[150px]")}>
+      <div className={clsx("composer-lit relative flex flex-col rounded-[14px] border border-line-2 bg-panel/90 shadow-composer transition-colors focus-within:border-brand-line", hero && "min-h-[150px]", dragging && "border-brand-line")}>
+        {dragging && (
+          <div aria-hidden className="pointer-events-none absolute inset-0 z-10 grid place-items-center rounded-[14px] border-2 border-dashed border-brand-line bg-brand-soft/90 text-[14px] font-medium text-ink">
+            Drop files to attach them
+          </div>
+        )}
+        {att.files.length > 0 && (
+          <ul aria-label="Files to send" className="flex flex-wrap gap-2 px-3 pt-3">
+            {att.files.map((f) => (
+              <li key={f.key}><FileChip name={f.name} kind={f.kind} pages={f.pages} status={f.status} error={f.error} truncated={f.truncated} onRemove={() => att.remove(f.key)} /></li>
+            ))}
+          </ul>
+        )}
+        {att.notice && <p role="status" className="px-4 pt-2 text-[12.5px] text-muted">{att.notice}</p>}
         <textarea ref={ta} value={text} autoFocus={autoFocus} rows={hero ? 3 : 1}
+          onPaste={(e) => { const fs = Array.from(e.clipboardData.files); if (fs.length) { e.preventDefault(); att.add(fs); } }}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }}
           placeholder={hint}
           className="block max-h-[220px] w-full flex-1 resize-none bg-transparent px-4 pb-1 pt-3.5 text-[16px] leading-relaxed text-ink outline-none placeholder:text-faint" />
         <div className="flex items-center gap-2 px-3 pb-3">
+          <input ref={picker} type="file" multiple accept={ACCEPT} className="hidden" tabIndex={-1}
+            onChange={(e) => { if (e.target.files) att.add(e.target.files); e.target.value = ""; }} />
+          <button type="button" onClick={() => picker.current?.click()} aria-label="Attach files" title="Attach files (PDF, Word, Excel, CSV, text or images, up to 4 MB)"
+            className="m-btn -ml-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-[9px] text-muted transition-colors hover:bg-hover hover:text-ink">
+            <Paperclip className="h-[18px] w-[18px]" />
+          </button>
           {hero && (
             <div className="flex flex-wrap gap-1.5">
               {MODES.map((m) => (

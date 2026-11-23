@@ -105,12 +105,12 @@ export function makeChecker(facts: Fact[], links: () => { text: string }[] = () 
     const ids = [...s.text.matchAll(/\bF\d{1,3}\b/g)].map((m) => m[0]).filter((id) => /\[[^\]]*\]/.test(s.text));
     let figs = figuresIn(s.text);
     // Figures cited to a page the person shared must be on that page.
-    if (/\[Link:[^\]]*\]/i.test(s.text)) {
+    if (/\[(?:Link|Doc):[^\]]*\]/i.test(s.text)) {
       const onPage = new Set(links().flatMap((l) => numbersIn(l.text)));
       const missing = figs.filter(({ n }) => !onPage.has(n));
       if (!ids.length) {
         const bad = missing.filter(({ n, strong }) => strong || n >= 13);
-        if (bad.length) issues.push({ kind: "unknown_figure", sentence: s.text, detail: `${bad.map((k) => k.n).join(", ")} is not on the linked page` });
+        if (bad.length) issues.push({ kind: "unknown_figure", sentence: s.text, detail: `${bad.map((k) => k.n).join(", ")} is not on the linked page or attached file` });
         return issues;
       }
       figs = missing;

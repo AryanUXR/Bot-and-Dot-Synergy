@@ -149,7 +149,7 @@ export default function Workspace({ initialId }: { initialId: string | null }) {
             </>
           ) : (
             <>
-              <Messages ui={a.project.ui} streaming={a.streaming} error={a.error} options={a.project.journey?.options} onPick={a.send}
+              <Messages ui={a.project.ui} projectId={a.project.id} streaming={a.streaming} error={a.error} options={a.project.journey?.options} onPick={a.send}
                 onOpen={(k) => { openAsset(k); setFocus({ kind: k, n: Date.now() }); }}
                 onRetry={() => a.send("Please carry on from where you stopped.")} />
               <Composer onSend={a.send} onStop={a.stop} streaming={a.streaming} placeholder="Reply, or ask for a change…" />

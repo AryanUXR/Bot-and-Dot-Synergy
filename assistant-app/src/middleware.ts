@@ -17,5 +17,5 @@ export function middleware(req: NextRequest) {
 
 export const config = {
   // Pages and the APIs that need a workspace; not static files, public share pages or the public API.
-  matcher: ["/", "/c/:path*", "/api/chat", "/api/projects/:path*", "/api/photo/:path*", "/api/auth/:path*", "/api/dev/:path*"],
+  matcher: ["/", "/c/:path*", "/api/chat", "/api/projects/:path*", "/api/photo/:path*", "/api/auth/:path*", "/api/upload", "/api/dev/:path*"],
 };

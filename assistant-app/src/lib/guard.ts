@@ -14,7 +14,7 @@ Rules:
 - Every figure about Blue Dots must come from the facts table below, worded as its row is (over, under, about, nearly), with the row id in square brackets right after it, e.g. [F23].
 - Say the place the row gives. A row's figure may only be put under a place listed in its brackets. "Across the pilots", "Blue Dots overall" and "National" rows are never put under one district.
 - If a figure has no row, remove it and keep the sentence's point without a number.
-- A sentence marked [Link: site] may use figures from the web page the person shared; keep them exactly as they are, or remove them if you're unsure.
+- A sentence marked [Link: site] or [Doc: file] may use figures from the web page or file the person shared; keep them exactly as they are, or remove them if you're unsure.
 - Never say "the documents say" or similar; just state the fact.
 - Keep everything else: meaning, tone, markdown, length and the closing question. No em dashes. Say "credible", never "trust".
 Return only the rewritten part, nothing else.

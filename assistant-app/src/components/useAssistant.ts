@@ -58,12 +58,13 @@ export function useAssistant(initialId: string | null) {
       return { ...p, ui };
     });
 
-  const send = useCallback(async (text: string) => {
-    const msg = text.trim();
+  const send = useCallback(async (text: string, files: { id?: string; name: string; kind: Extract<UiPart, { type: "file" }>["kind"]; pages?: number }[] = []) => {
+    const attached = files.filter((f) => f.id);
+    const msg = text.trim() || (attached.length ? `I've attached ${attached.length === 1 ? "a file" : "some files"}. Please take a look.` : "");
     if (!msg || streaming) return;
     setError(null);
     const id = project?.id ?? uid() + uid();
-    const user: UiMessage = { id: uid(), role: "user", parts: [{ type: "text", text: msg }], at: Date.now() };
+    const user: UiMessage = { id: uid(), role: "user", parts: [...attached.map((f) => ({ type: "file" as const, name: f.name, kind: f.kind, pages: f.pages })), { type: "text", text: msg }], at: Date.now() };
     const asst: UiMessage = { id: uid(), role: "assistant", parts: [], at: Date.now() };
     setProject((p) => ({ id, title: p?.title ?? msg.slice(0, 42), ui: [...(p?.ui ?? []), user, asst], assets: p?.assets ?? {} }));
     if (!project) { startedRef.current = id; window.history.pushState(null, "", `/c/${id}`); }
@@ -73,7 +74,7 @@ export function useAssistant(initialId: string | null) {
     try {
       const r = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ projectId: id, message: msg }), signal: ac.signal,
+        body: JSON.stringify({ projectId: id, message: msg, attachments: attached.map((f) => f.id) }), signal: ac.signal,
       });
       if (!r.ok || !r.body) {
         const j = await r.json().catch(() => ({}));
@@ -145,6 +146,15 @@ export function useAssistant(initialId: string | null) {
           break;
         case "journey":
           setProject((p) => (p ? { ...p, journey: e.data } : p));
+          break;
+        case "start": // use the server's id for the reply, so feedback on it can be saved
+          setProject((p) => {
+            if (!p) return p;
+            const ui = p.ui.slice();
+            const last = ui[ui.length - 1];
+            if (last?.role === "assistant") ui[ui.length - 1] = { ...last, id: e.message_id };
+            return { ...p, ui };
+          });
           break;
         case "title":
           setProject((p) => (p ? { ...p, title: e.title } : p));

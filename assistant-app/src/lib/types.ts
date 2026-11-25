@@ -84,7 +84,20 @@ export interface Bot {
   prompt?: string; // the full instructions sent to the voice platform (kept for QC; never public)
 }
 
+// A document or table the assistant wrote in chat (concept note, letter, list). Corrections
+// replace it by id. Shown on the Files tab and downloadable as Word, PDF, Markdown, CSV or Excel.
+export interface GenFile {
+  id: string;
+  title: string;
+  type: "doc" | "table";
+  markdown?: string; // doc
+  columns?: string[]; // table
+  rows?: string[][]; // table
+  updated_at: number;
+}
+
 export interface Assets {
+  files?: GenFile[];
   fit?: FitCheck;
   brief?: Brief;
   personas?: Persona[];
@@ -122,6 +135,7 @@ export interface Project {
   note?: string; // what the reply checker corrected last turn, passed to the model with the next message
   journey?: import("./journey").JourneySignals; // what the person knows and wants (lib/journey.ts)
   journey_view?: import("./journey").Journey; // the stage, its criteria and suggested replies, for the UI
+  share_slug?: string; // readable share link name, /p/<share_slug> (lib/share.ts)
   docs?: { name: string; text: string; at: number }[]; // documents the person attached, for checking figures cited [Doc: ...]
   links?: { url: string; domain: string; title?: string; text: string; fetched_at: number }[]; // web pages read in this chat (read_link), for checking figures cited [Link: ...]
 }

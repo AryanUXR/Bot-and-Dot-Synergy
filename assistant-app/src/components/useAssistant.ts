@@ -180,11 +180,13 @@ export function useAssistant(initialId: string | null) {
 }
 
 export const TOOL_ASSET: Record<string, AssetKind> = {
-  record_fit_check: "fit", update_brief: "brief", set_personas: "personas", set_schema: "schema", build_map: "map", create_voice_bot: "bot",
+  write_document: "files", make_table: "files", record_fit_check: "fit", update_brief: "brief", set_personas: "personas", set_schema: "schema", build_map: "map", create_voice_bot: "bot",
 };
 
 export const TOOL_LABEL: Record<string, [string, string]> = {
   read_link: ["Reading the link", "Read the link"],
+  write_document: ["Writing the document", "Document"],
+  make_table: ["Making the table", "Table"],
   record_fit_check: ["Checking the fit", "Fit check"],
   update_brief: ["Writing the brief", "Brief"],
   set_personas: ["Creating personas", "Personas"],

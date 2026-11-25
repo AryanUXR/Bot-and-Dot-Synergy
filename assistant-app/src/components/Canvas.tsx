@@ -4,12 +4,14 @@ import { useEffect, useState } from "react";
 import clsx from "clsx";
 import {
   Gauge, FileText, Users, Layers, Map as MapIcon, Phone, Check, Minus, X, Lock, Globe, Loader2, PanelRightClose,
-  MapPin, Languages, Palette, Bot as BotIcon, Share2, Lightbulb, ArrowRight, ExternalLink,
+  MapPin, Languages, Palette, Bot as BotIcon, Share2, Lightbulb, ArrowRight, ExternalLink, FolderDown,
 } from "lucide-react";
 import type { AssetKind, Assets, Persona } from "@/lib/types";
 import { COLOURS } from "@/lib/types";
 import { SectorIcon } from "./icons";
 import BotPanel from "./BotPanel";
+import ShareDialog from "./ShareDialog";
+import FilesPanel, { DownloadMenu } from "./FilesPanel";
 import { TOOL_LABEL } from "./useAssistant";
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="skeleton h-full w-full rounded-none" /> });
@@ -28,6 +30,7 @@ const TABS: { kind: AssetKind; label: string; icon: typeof MapIcon }[] = [
   { kind: "schema", label: "Schema", icon: Layers },
   { kind: "map", label: "Map", icon: MapIcon },
   { kind: "bot", label: "Voice bot", icon: Phone },
+  { kind: "files", label: "Files", icon: FolderDown },
 ];
 
 export default function Canvas({ projectId, title, assets, focus, fresh, running, busy, onSeen, onClose, onPhoto, onToast, onAsk, headerEnd }: {
@@ -36,17 +39,18 @@ export default function Canvas({ projectId, title, assets, focus, fresh, running
   onPhoto: (personaId: string, key: string) => void; onToast: (t: string) => void;
   busy: boolean; onAsk: (text: string) => void; headerEnd?: React.ReactNode;
 }) {
-  const shown = TABS.filter((t) => assets[t.kind] || running?.asset === t.kind);
-  const [tab, setTab] = useState<AssetKind>(shown[shown.length - 1]?.kind ?? "brief");
+  // The Files tab shows once there is anything to download; it is never the default tab.
+  const has = (k: AssetKind) => k === "files" ? !!(assets.files?.length || assets.fit || assets.brief || assets.personas || assets.schema || assets.map) : !!assets[k];
+  const shown = TABS.filter((t) => has(t.kind) || running?.asset === t.kind);
+  const pickDefault = () => (shown.filter((t) => t.kind !== "files").pop() ?? shown[shown.length - 1])?.kind;
+  const [tab, setTab] = useState<AssetKind>(pickDefault() ?? "brief");
   useEffect(() => { if (focus) setTab(focus.kind); }, [focus]);
-  useEffect(() => { if (!assets[tab] && shown.length && running?.asset !== tab) setTab(shown[shown.length - 1].kind); }, [assets, tab, shown, running]);
+  useEffect(() => { if (!has(tab) && shown.length && running?.asset !== tab) setTab(pickDefault()!); }); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { onSeen(tab); }, [tab, fresh, onSeen]);
 
-  const share = async () => {
-    await navigator.clipboard.writeText(viewerUrl(projectId, "bot"));
-    onToast("Link copied. Anyone with it can call the bot and see the map.");
-  };
-  const busyHere = running?.asset === tab && !assets[tab];
+  const [sharing, setSharing] = useState(false);
+  const share = () => setSharing(true);
+  const busyHere = running?.asset === tab && !has(tab);
   const current = TABS.find((t) => t.kind === tab);
 
   return (
@@ -62,10 +66,12 @@ export default function Canvas({ projectId, title, assets, focus, fresh, running
             <ExternalLink className="h-3.5 w-3.5" /> Open in new tab
           </a>
         )}
+        <DownloadMenu key={tab} projectId={projectId} kind={tab} assets={assets} onToast={onToast} />
         {assets.brief && <button onClick={share} className="flex h-7 items-center gap-1.5 rounded-[4px] px-2 text-[14px] text-ink-2 hover:bg-hover"><Share2 className="h-3.5 w-3.5" /> Share</button>}
         <button onClick={onClose} aria-label="Close preview" className="grid h-7 w-7 place-items-center rounded-[4px] text-muted hover:bg-hover"><PanelRightClose className="h-4 w-4" /></button>
         {headerEnd}
       </header>
+      {sharing && <ShareDialog projectId={projectId} onClose={() => setSharing(false)} onToast={onToast} />}
 
       <nav className="flex shrink-0 gap-0.5 overflow-x-auto px-3 shadow-[inset_0_-1px_0_rgba(255,255,255,0.08)]" role="tablist">
         {shown.map((t) => {
@@ -102,7 +108,8 @@ export default function Canvas({ projectId, title, assets, focus, fresh, running
             tab === "personas" && assets.personas ? <PersonasPanel projectId={projectId} a={assets} onPhoto={onPhoto} /> :
             tab === "schema" && assets.schema ? <SchemaPanel a={assets} /> :
             tab === "map" && assets.map ? <MapView map={assets.map} schema={assets.schema} personas={assets.personas} /> :
-            tab === "bot" && assets.bot ? <BotPanel projectId={projectId} assets={assets} onToast={onToast} /> : null}
+            tab === "bot" && assets.bot ? <BotPanel projectId={projectId} assets={assets} onToast={onToast} /> :
+            tab === "files" ? <FilesPanel projectId={projectId} assets={assets} onToast={onToast} /> : null}
         </div>
       </div>
     </section>

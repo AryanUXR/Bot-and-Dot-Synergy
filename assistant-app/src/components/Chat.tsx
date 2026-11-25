@@ -13,7 +13,7 @@ import type { AssetKind, ProjectSummary, UiMessage, UiPart } from "@/lib/types";
 import { TOOL_LABEL } from "./useAssistant";
 import { AtlasOrb } from "./AtlasOrb";
 
-const ASSET_ICON: Record<AssetKind, typeof MapIcon> = { fit: Gauge, brief: FileText, personas: Users, schema: Layers, map: MapIcon, bot: Phone };
+const ASSET_ICON: Record<AssetKind, typeof MapIcon> = { files: FileText, fit: Gauge, brief: FileText, personas: Users, schema: Layers, map: MapIcon, bot: Phone };
 
 const STARTERS = [
   { icon: BookOpen, title: "Ask about Blue Dots", text: "What has Blue Dots shown in Ghaziabad and Hubli?", prompt: "What has Blue Dots shown so far in Ghaziabad and Hubli-Dharwad?" },

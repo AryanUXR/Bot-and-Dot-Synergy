@@ -7,7 +7,7 @@ Everything here comes from EkStep's own documents and docs site, kept in `source
 | **KD** | *The Blue Dots^AI Economy: Key Details* (21 pages), `sources/blue-dots-ai-economy-key-details.pdf` (text: `.txt`) |
 | **GZ** | *[Blue Dots] Ghaziabad Future Ready* deck (15 slides), `sources/ghaziabad-future-ready-deck.txt` |
 | **PQ** | *Blue Dots Personas and Question Map* (11 Oct 2026): who asks what, by phase, and how well docs.bluedotseconomy.org answers it. `sources/blue-dots-personas-and-question-map.docx` (text: `.txt`) |
-| **DS** | Five pages of EkStep's docs site, docs.bluedotseconomy.org, fetched 19 Nov 2026 (pages last updated 16 Nov): *Blue Dots as a DPG*, *Schema-Driven Model*, *Customisation & Branding*, *Cost & Sizing*, *AI Diffusion DPG*. `sources/docs-site-selected-pages.txt` |
+| **DS** | EkStep's docs site, docs.bluedotseconomy.org: five pages fetched 19 Nov 2026 (*Blue Dots as a DPG*, *Schema-Driven Model*, *Customisation & Branding*, *Cost & Sizing*, *AI Diffusion DPG*) and 22 more fetched 28 Nov 2026 (introduction, approach, lifecycle, participants, district activation, pilots, learnings, economics, the Dots family, voice bots, identity and sign-in, API, roadmap, security, glossary). `sources/docs-site-selected-pages.txt` |
 
 Cite a figure by its fact id, e.g. **[F23]** (see `facts.md`). Cite anything else as **(KD p.N)**, **(GZ slide N)**, **(PQ)** or **(DS: page title)**. When a question needs a fact that isn't here, read the source text. If it isn't there either, say so plainly and never estimate.
 
@@ -176,7 +176,7 @@ Four questions officials and enablers ask early, answered from EkStep's docs sit
 
 **Voice or WhatsApp?** Voice works today. A **WhatsApp channel is planned**, not available (DS: AI Diffusion DPG). Prototypes from this skill are voice only. Languages documented on the site are Hindi and Kannada (PQ).
 
-**Still not answered by any source:** a direct ONDC comparison, full costs including setup and staff, procurement and the PMU/SI split, EkStep's role, data ownership, and the effort to add a language.
+**Still not answered by any source:** a direct ONDC comparison, full costs including setup and staff, procurement and the PMU/SI split, who funds Blue Dots, its leadership, and who owns the data. Section 10 covers EkStep's role, sign-in, integration, languages and the roadmap.
 
 
 ## 9. The PM Internship Scheme (PMIS), for demos built around it
@@ -192,3 +192,40 @@ Source **PMIS**: the official portal https://pminternship.mca.gov.in/ and its FA
 **How states and districts take part** [PMIS: State FAQ]: a State Nodal Department brings together Skills, Higher Education, Industries and Labour; a State Nodal Officer and State PMIS Cell run outreach and weekly reviews; a **District Nodal Officer drives outreach to ITIs, polytechnics, colleges and employment exchanges, and on-ground counselling**. States review registrations, applications, offers pending, joining, dropouts and complaints weekly, filtered by district.
 
 **Where Blue Dots fits** (say this carefully): the Ministry of Corporate Affairs is enabling the Blue Dots rails through the PM Internship Scheme [KD p.8]. The portal already lets young people search close to home by district [PMIS: portal home], and Blue Dots evidence says nearness decides whether an internship is taken [F113]. A natural prototype: a voice bot young people in one district can call, in their language, to find PMIS internships nearby, check eligibility and get help applying, with the district's colleges, ITIs and employment exchange as the local ecosystem, and a map of nearby host companies. Don't claim any integration, data sharing or official endorsement beyond KD p.8; say the details are for MCA and the EkStep team.
+
+## 10. More answers from the docs site (DS, fetched 28 Nov 2026)
+
+Questions people asked the assistant after launch that §8 didn't cover. Where DS and KD differ on a pilot figure (DS rounds: "10,000+ jobs per district", "< ₹10 per interaction", "~50% vs ~5%"), use KD and the facts table.
+
+**Is it a platform, an app or a website? Answer directly.** Yes, it is a platform: free, open-source software that helps people and organisations in the same district find each other, with one platform serving many sectors, each a colour (DS: Introduction). It is built as two Digital Public Goods: the **Signals DPG** stores blue dots and matches them across running copies, and the **Aggregator DPG** is the app organisations use to sign people up and add blue dots in bulk (DS: Introduction). No one company owns it (§8). People don't need an app: most join by phone call [F142]; a self-serve web app is the fallback for those who prefer typing (DS: The Blue Dot Lifecycle).
+
+**How do people join and sign in?**
+- Callers need nothing: a 2 to 3 minute call in their own language on any phone, even a feature phone [F142]. The AI voice agent is the main route and the web app the fallback; both write into the same profile (DS: The Blue Dot Lifecycle).
+- On the web, people sign in with a one-time code sent by SMS or email; there is no password (DS: Identity & Auth).
+- Organisations (ITIs, NGOs, associations, departments), called aggregators, register on the Aggregator portal, get approved, then sign people up through registration links, QR campaigns or bulk uploads, and review listings before they go live (DS: Aggregators; The Blue Dot Lifecycle).
+- In the jobs and disability domains a phone number is shared only after both sides agree; Orange (tourism) listings are public on purpose (DS: Introduction).
+- There is no national sign-up: every setup starts with a local owner such as a district administration, department, foundation or association (KD p.18), so a person joins where one runs it.
+
+**Can my platform (an HR, jobs or services platform) connect?** Two routes, both in the docs (DS: Voice Bots; Aggregators; API Reference):
+- Join as an **aggregator** organisation and bring your users in with bulk uploads and registration links.
+- Call the **Signals DPG APIs** directly as a service account acting for an organisation. The API reference (Signals, Aggregator and Search) is generated from the code and published on the docs site.
+- Any voice platform that can call these APIs works (Raya, VoicERA with the AI Diffusion DPG, or others), so no one vendor is required (DS: Voice Bots).
+Don't promise data-sharing terms or commercial arrangements; those are for the EkStep team.
+
+**Languages.** Adding a language means new configuration and prompts, not new software (DS: Voice Bots). Expanding voice languages is on the roadmap's "Now" list (DS: Roadmap). Languages documented in the field so far are Hindi and Kannada (PQ). The prototypes you build can speak Hindi, Hinglish, English, Kannada, Marathi, Telugu, Odia or Assamese; Tamil, Bengali, Gujarati and others aren't available in prototypes yet. Say so plainly, offer English or Hinglish for the demo, and note a real deployment could add the language through configuration.
+
+**Roadmap** (DS: Roadmap). There is no dated roadmap; the docs list:
+- Now: harden matching and discovery between instances, mature bulk upload and approvals, expand voice capture and languages.
+- Next: more domains starting with Yellow, Purple and Orange; better match scoring; outcome dashboards; more district deployments; a shift from outbound calls to an inbound, QR-backed helpline; in jobs, services beyond placement (counselling, proof of skill, capital, interview preparation) and common hiring standards for employers (a named HR contact, a two-day response, digital hiring notices).
+- Later: interoperability across deployments, programmable value flows where outcomes involve payment, and self-serve onboarding for adopters.
+
+**Domain status on the docs site** (DS: Introduction): Blue (jobs) live and piloted; Yellow, Purple and Orange "domain defined", meaning a minimum standard of fields exists; Pink, Green and Brown "possible". KD (§4) is the fuller account of where each colour runs; use both without contradiction: a defined domain can have live work under way, as Purple does in Basti.
+
+**Why it matters, in national terms.** National gaps [F138]. The economic case is a projection, never a result: roughly ₹87,500 crore a year across India's top 100 districts from the jobs domain alone [F139], built from Ghaziabad [F140]. About 80% of the district economy has never appeared on any digital system [F141]. Use these when someone asks how big the problem is or what share of a district's economy is "digitally dark".
+
+**What a district does, in 90 days** (DS: Activating Blue Dots in a District). Pick one sector one department can own; bring in one strong local organisation on each side (for jobs: ITIs and skilling centres, and MSME associations); then start. Stages [F143]. The government owns three things: convening, public backing and sustained attention; local organisations run sign-ups and the software matches. A district facilitation team of 6 to 8 with a small PMU keeps listings current (DS: The Blue Dots Approach).
+
+**Is it secure?** The software is open source on GitHub, with automatic checks on every change and monthly: code quality and test coverage, known weaknesses in other software and container images, passwords left in code, and risky code patterns (DS: Security).
+
+**Who is behind it.** EkStep Foundation, which made this assistant and wrote the KD write-up, is behind the Blue Dots work; the docs site itself doesn't name an organisation, so don't cite DS for this, and give this sentence no marker. In the disability rollout, EkStep Foundation seeded the work, Tech Mahindra Foundation and EnAble India implement it, and district administrations anchor it (KD p.9). Say exactly that; don't claim EkStep funds or runs every deployment, and don't name leaders. For anything else (funding, leadership, partnerships, data terms, a real rollout), point people to the Blue Dots team at hello@bluedotseconomy.org, the contact on bluedotseconomy.org.
+

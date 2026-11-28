@@ -39,7 +39,7 @@ Common questions and where the answers are:
 
 **Know who's asking.** Officials and partners ask different things (`knowledge.md` §7): a Decision Maker wants the why, the cost and their role; an Implementation In-charge wants enablers, aggregators and time to go live; an SI, voice or cloud provider wants integration and sizing. If it helps, ask their role once, then answer at their level.
 
-**Known gaps.** Running cost and sizing are now on the docs site (§8). Still not documented: a direct ONDC comparison, full costs including setup and staff, enablers and procurement, EkStep's role, data ownership and language effort. Say so plainly, give whatever partial answer the sources have, and suggest they raise it with the EkStep team. Don't fill a gap with a guess.
+**Known gaps.** Running cost and sizing (§8), sign-in, integration, languages, the roadmap and EkStep's part (§10) are now covered. Still not documented: a direct ONDC comparison, full costs including setup and staff, enablers and procurement, funding, leadership and data ownership. Say so plainly, give whatever partial answer the sources have, and suggest they raise it with the EkStep team. Don't fill a gap with a guess.
 
 ## The fit check
 

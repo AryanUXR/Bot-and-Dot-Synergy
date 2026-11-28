@@ -732,5 +732,60 @@ export const FACTS: Fact[] = [
   "claim": "The PMIS helpline is 1800 11 6090.",
   "cite": "PMIS: portal home",
   "topic": "PM Internship Scheme helpline number"
+ },
+ {
+  "id": "F138",
+  "places": [
+   "National"
+  ],
+  "claim": "Across Indian districts, service uptake is under 50% of its potential, women's labour-force participation is under 35%, scheme budget utilisation runs below 70%, and youth placement rates sit below 20%.",
+  "cite": "DS: Introduction",
+  "topic": "National gaps that local discovery addresses"
+ },
+ {
+  "id": "F139",
+  "places": [
+   "Projection"
+  ],
+  "claim": "Better local discovery could add roughly ₹87,500 crore of annual economic activity across India's top 100 districts, counting only people who find work through the jobs domain; it is a conservative estimate, not a result.",
+  "cite": "DS: The Economics of Local Discovery",
+  "topic": "Economic opportunity of local discovery, top 100 districts"
+ },
+ {
+  "id": "F140",
+  "places": [
+   "Projection",
+   "Ghaziabad"
+  ],
+  "claim": "The estimate assumes a conservative 5% of Ghaziabad's latent workforce finds work, about 70,000 new workers, applies a 1.5x local spending multiplier, and scales Ghaziabad 50x to India's top 100 districts.",
+  "cite": "DS: The Economics of Local Discovery",
+  "topic": "How the economic estimate is built"
+ },
+ {
+  "id": "F141",
+  "places": [
+   "Blue Dots overall"
+  ],
+  "claim": "Roughly 80% of the district economy has never appeared on any digital system; that is what Blue Dots aims to reach.",
+  "cite": "DS: The Blue Dots Approach",
+  "topic": "Share of the district economy never on a digital system"
+ },
+ {
+  "id": "F142",
+  "places": [
+   "Blue Dots overall"
+  ],
+  "claim": "A person creates a blue dot in a 2 to 3 minute voice call in their own language, on any phone including a basic feature phone, with no form, English or app needed.",
+  "cite": "DS: The Blue Dots Approach",
+  "topic": "Creating a blue dot by voice, on any phone"
+ },
+ {
+  "id": "F143",
+  "places": [
+   "Blue Dots overall"
+  ],
+  "claim": "District activation runs in three stages: setup in weeks 1 to 4, activating sign-ups on both sides in weeks 5 to 8, and driving outcomes in weeks 9 to 12, with a live district map as the sign of success at 90 days.",
+  "cite": "DS: Activating Blue Dots in a District",
+  "topic": "The 90-day district activation plan"
  }
 ];

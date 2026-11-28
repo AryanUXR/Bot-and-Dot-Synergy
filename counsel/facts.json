@@ -1357,6 +1357,143 @@
      "text": "Helpline 1800 11 6090."
     }
    ]
+  },
+  {
+   "id": "F138",
+   "places": [
+    "National"
+   ],
+   "topic": "National gaps that local discovery addresses",
+   "claim": "Across Indian districts, service uptake is under 50% of its potential, women's labour-force participation is under 35%, scheme budget utilisation runs below 70%, and youth placement rates sit below 20%.",
+   "cite": "DS: Introduction",
+   "evidence": [
+    {
+     "src": "DS",
+     "text": "Service uptake is under 50% of its potential."
+    },
+    {
+     "src": "DS",
+     "text": "Women’s labour-force participation is under 35%."
+    },
+    {
+     "src": "DS",
+     "text": "Scheme budget utilisation runs below 70%."
+    },
+    {
+     "src": "DS",
+     "text": "Youth placement rates (jobs) sit below 20%."
+    }
+   ]
+  },
+  {
+   "id": "F139",
+   "places": [
+    "Projection"
+   ],
+   "topic": "Economic opportunity of local discovery, top 100 districts",
+   "claim": "Better local discovery could add roughly ₹87,500 crore of annual economic activity across India's top 100 districts, counting only people who find work through the jobs domain; it is a conservative estimate, not a result.",
+   "cite": "DS: The Economics of Local Discovery",
+   "note": "The bluedotseconomy.org home page rounds this to ₹90,000 crore; use ₹87,500 crore.",
+   "evidence": [
+    {
+     "src": "DS",
+     "text": "Better local discovery can add roughly ₹87,500 crore of annual economic activity across India’s most progressive districts. The figure counts only people who find work through the Blue Dot (jobs) domain; other domains are not included."
+    },
+    {
+     "src": "DS",
+     "text": "Estimated annual economic activity added, India's top 100 districts"
+    }
+   ]
+  },
+  {
+   "id": "F140",
+   "places": [
+    "Projection",
+    "Ghaziabad"
+   ],
+   "topic": "How the economic estimate is built",
+   "claim": "The estimate assumes a conservative 5% of Ghaziabad's latent workforce finds work, about 70,000 new workers, applies a 1.5x local spending multiplier, and scales Ghaziabad 50x to India's top 100 districts.",
+   "cite": "DS: The Economics of Local Discovery",
+   "evidence": [
+    {
+     "src": "DS",
+     "text": "New workers added per district (conservative 5% of latent workforce, Ghaziabad)"
+    },
+    {
+     "src": "DS",
+     "text": "~70,000"
+    },
+    {
+     "src": "DS",
+     "text": "1.5× Local spending multiplier"
+    },
+    {
+     "src": "DS",
+     "text": "50× Scale factor from Ghaziabad to India's top 100 districts by population"
+    }
+   ]
+  },
+  {
+   "id": "F141",
+   "places": [
+    "Blue Dots overall"
+   ],
+   "topic": "Share of the district economy never on a digital system",
+   "claim": "Roughly 80% of the district economy has never appeared on any digital system; that is what Blue Dots aims to reach.",
+   "cite": "DS: The Blue Dots Approach",
+   "evidence": [
+    {
+     "src": "DS",
+     "text": "This reaches the roughly 80% of the district economy that has never appeared on any digital system."
+    }
+   ]
+  },
+  {
+   "id": "F142",
+   "places": [
+    "Blue Dots overall"
+   ],
+   "topic": "Creating a blue dot by voice, on any phone",
+   "claim": "A person creates a blue dot in a 2 to 3 minute voice call in their own language, on any phone including a basic feature phone, with no form, English or app needed.",
+   "cite": "DS: The Blue Dots Approach",
+   "note": "KD's measured average for a voice conversation in the pilots is about 1 minute 40 seconds [F40]; the docs site's 2 to 3 minutes is the general guide.",
+   "evidence": [
+    {
+     "src": "DS",
+     "text": "A person creates a blue dot in a 2–3 minute voice call, in their own language, on any phone, including a basic feature phone."
+    },
+    {
+     "src": "DS",
+     "text": "The person does not need to fill in a form, speak English or use an app."
+    }
+   ]
+  },
+  {
+   "id": "F143",
+   "places": [
+    "Blue Dots overall"
+   ],
+   "topic": "The 90-day district activation plan",
+   "claim": "District activation runs in three stages: setup in weeks 1 to 4, activating sign-ups on both sides in weeks 5 to 8, and driving outcomes in weeks 9 to 12, with a live district map as the sign of success at 90 days.",
+   "cite": "DS: Activating Blue Dots in a District",
+   "evidence": [
+    {
+     "src": "DS",
+     "text": "SetupWeeks 1–4"
+    },
+    {
+     "src": "DS",
+     "text": "ActivateWeeks 5–8"
+    },
+    {
+     "src": "DS",
+     "text": "Drive outcomesWeeks 9–12"
+    },
+    {
+     "src": "DS",
+     "text": "What success looks like at 90 days"
+    }
+   ]
   }
  ]
 }

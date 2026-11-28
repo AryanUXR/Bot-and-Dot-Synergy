@@ -80,6 +80,7 @@ Generated from `facts.json` by the assistant's bake step. Do not edit by hand. E
 | F99 | 200 key districts beyond the metros are where this can be shown first. |  | KD p.3 | key districts beyond the metros |
 | F100 | Uttar Pradesh is rolling the approach out across its 18 mandal headquarters, and the Ministry of Minority Affairs is extending it to PM-VIKAS candidates across 15 districts. |  | KD p.8 | UP mandal headquarters, PM-VIKAS districts |
 | F122 | Nearly 28% of new Global Capability Centres set up in 2023-24 were in Tier 2 cities. |  | KD p.16 | Global Capability Centres in Tier 2 cities |
+| F138 | Across Indian districts, service uptake is under 50% of its potential, women's labour-force participation is under 35%, scheme budget utilisation runs below 70%, and youth placement rates sit below 20%. |  | DS: Introduction | National gaps that local discovery addresses |
 
 ## Blue Dots overall
 
@@ -99,6 +100,9 @@ Generated from `facts.json` by the assistant's bake step. Do not edit by hand. E
 | F54 | A standard setup with 2 servers serves up to about 60,000 active blue dots a month; a high-availability setup with 3 servers about 1,20,000. |  | DS: Cost & Sizing | how many active blue dots one setup serves, servers |
 | F55 | The calculator assumes one 3-minute voice call a month per active blue dot at ₹1 a minute, and 4 SMS a month at ₹0.20 each. |  | DS: Cost & Sizing | cost calculator assumptions: voice calls and SMS |
 | F56 | The calculator takes from 10,000 to 5 lakh blue dots. |  | DS: Cost & Sizing | cost calculator range of blue dots |
+| F141 | Roughly 80% of the district economy has never appeared on any digital system; that is what Blue Dots aims to reach. |  | DS: The Blue Dots Approach | Share of the district economy never on a digital system |
+| F142 | A person creates a blue dot in a 2 to 3 minute voice call in their own language, on any phone including a basic feature phone, with no form, English or app needed. *Note: KD's measured average for a voice conversation in the pilots is about 1 minute 40 seconds [F40]; the docs site's 2 to 3 minutes is the general guide.* |  | DS: The Blue Dots Approach | Creating a blue dot by voice, on any phone |
+| F143 | District activation runs in three stages: setup in weeks 1 to 4, activating sign-ups on both sides in weeks 5 to 8, and driving outcomes in weeks 9 to 12, with a live district map as the sign of success at 90 days. |  | DS: Activating Blue Dots in a District | The 90-day district activation plan |
 
 ## Startup pilots
 
@@ -123,6 +127,8 @@ Generated from `facts.json` by the assistant's bake step. Do not edit by hand. E
 | F12 | If scaled up, Ghaziabad could make 1 lakh+ MSME jobs and 50,000+ youth a year discoverable; across 200 districts, 2 crore+ jobs and 1 crore+ youth. |  | GZ slide 9 | Ghaziabad scaled up, 200 districts, jobs and youth discoverable |
 | F13 | If scaled up, Ghaziabad's MSMEs could gain 80 lakh+ productive hours a year and 20,000+ more people could be in work; across 200 districts, 160 crore+ hours, 40 lakh+ people and ₹84,000 crore+ in salary a year. |  | GZ slide 11 | Ghaziabad scaled up, productive hours, more people in work, salary |
 | F14 | If fewer than 10% of Ghaziabad's MSMEs surfaced over 12,000 jobs, the remaining 90% could make tens of thousands more jobs discoverable in that district alone. |  | KD p.8 | remaining MSMEs could surface more jobs |
+| F139 | Better local discovery could add roughly ₹87,500 crore of annual economic activity across India's top 100 districts, counting only people who find work through the jobs domain; it is a conservative estimate, not a result. *Note: The bluedotseconomy.org home page rounds this to ₹90,000 crore; use ₹87,500 crore.* |  | DS: The Economics of Local Discovery | Economic opportunity of local discovery, top 100 districts |
+| F140 | The estimate assumes a conservative 5% of Ghaziabad's latent workforce finds work, about 70,000 new workers, applies a 1.5x local spending multiplier, and scales Ghaziabad 50x to India's top 100 districts. | Ghaziabad | DS: The Economics of Local Discovery | How the economic estimate is built |
 
 ## PM Internship Scheme
 

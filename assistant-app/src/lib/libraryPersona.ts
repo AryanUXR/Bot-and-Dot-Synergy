@@ -19,13 +19,14 @@ export interface LibraryPersona {
   dropdownLabel: string;
 }
 
-const words = (s: string, n: number) => s.split(/\s+/).slice(0, n).join(" ");
 const sentences = (s: string) => s.match(/[^.!?]+[.!?]+/g)?.map((x) => x.trim()).filter(Boolean) ?? [s];
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 export function libraryPersona(p: Persona, index: number, botName: string): LibraryPersona {
   const locationColor = PERSONA_COLOURS[index % PERSONA_COLOURS.length];
-  const location = (p.label?.trim() || words(p.occupation.split(/[,(;]/)[0], 4)).toUpperCase();
+  // Older personas have no label: use their occupation if it is short, never a cut phrase.
+  const job = p.occupation.split(/[,(;]/)[0].trim();
+  const location = (p.label?.trim() || (job.length <= 28 ? job : p.side === "seeker" ? "Looking for help" : "Provider")).toUpperCase();
   const first = p.name.split(" ")[0];
   // Older personas have no call_reason: use the start of their need only if it fits whole.
   const clause = p.need.split(/[,.;]/)[0].trim();

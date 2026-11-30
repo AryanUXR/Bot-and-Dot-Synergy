@@ -9,7 +9,7 @@ Source of the public site that shows prototypes made with the Blue Dots Assistan
 
 | File | Adapted from (library) |
 |---|---|
-| `src/pages/BotPage.tsx` | bot page `pet-saathi-bot-pune`: Nav, PersonasSection, PersonaCard, PersonaModal, CallForm, Footer |
+| `src/pages/BotPage.tsx` | `starter/library/` (saathi-seva-bot-pune): Nav, PersonasSection, PersonaCard, PersonaModal, CallForm with the persona picker, Footer; per-persona colours and role chips from the library fields (sent to Lovable 30 Nov 2026, 0.5 credits) |
 | `src/pages/MapPage.tsx` | map `blue-dots-pune-petcare`: LaunchPage (spread, filters, You marker, DotCard, SelfCard, list, nav island), one blue |
 | `src/lib/prototype.ts` | data loader, colours, icons, call |
 | `src/pages/viewerShared.tsx` | fonts, loading and error states, landing page |

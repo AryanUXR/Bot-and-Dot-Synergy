@@ -13,6 +13,8 @@ export interface ProtoPersona {
   id: string; name: string; side: "seeker" | "provider"; age: number; area: string; occupation: string;
   story: string; need: string; quote: string; gender: "female" | "male";
   traits: string[]; questions: string[]; photo_url: string | null;
+  // The Dots library fields (starter/UI-SPEC.md); the assistant always sends them.
+  location?: string; locationColor?: string; gradientCSS?: string; about?: string[]; dropdownLabel?: string;
 }
 export interface ProtoSector { id: string; label: string; icon: string; description: string }
 export interface ProtoDot {

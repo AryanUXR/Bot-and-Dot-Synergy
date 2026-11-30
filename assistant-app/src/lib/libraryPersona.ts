@@ -38,7 +38,8 @@ export function libraryPersona(p: Persona, index: number, botName: string): Libr
     locationColor,
     gradientCSS: `linear-gradient(135deg, #0A3D8F 0%, ${locationColor} 100%)`,
     traits: (p.traits?.length ? p.traits : [`${p.age}, ${p.occupation}`, `Lives in ${p.area}`, p.need]).slice(0, 4),
-    about: p.about?.length ? p.about : [...sentences(p.story).slice(0, 2), `${first} calls ${botName} for ${lower(p.need.replace(/\.$/, ""))}.`],
+    // Older personas have no About: their story, then what they need, worded so any need reads right.
+    about: p.about?.length ? p.about : [...sentences(p.story).slice(0, 2), `What ${first} wants from ${botName}: ${lower(p.need.replace(/\.$/, ""))}.`],
     questions: p.questions ?? [],
     dropdownLabel: `${p.name} · ${location.charAt(0) + location.slice(1).toLowerCase()}${reason ? ` (${reason})` : ""}`,
   };

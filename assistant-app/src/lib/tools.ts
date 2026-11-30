@@ -38,8 +38,8 @@ const BriefInput = z.object({
   why_it_matters: z.string().describe("Why nearness and voice matter here, one or two sentences"),
   bot_name: z.string().describe("The voice bot's name, e.g. 'Pet Saathi'"),
   tagline: z.string().describe("One-line promise for the bot page, under 70 characters"),
-  heading: z.string().max(70).describe("Bot page heading: short and concrete, naming who calls, e.g. 'Two workers. One day-care. Three calls.'"),
-  subheading: z.string().max(220).describe("Bot page subheading: one or two sentences on how it works, naming the personas"),
+  heading: z.string().max(70).describe("Bot page heading, in one of the Dots library's two styles: a count of who calls ('Two farmers. One mechanic. Three calls.') or a short promise ('Care for the people who cared for us, close to home.', 'One call. The right helper nearby.')"),
+  subheading: z.string().max(240).describe("Bot page subheading: one short sentence per persona on what they need, then 'Call <bot name> as any of them.' e.g. 'Arjun needs an attendant for his mother in Kothrud. Vimal wants a day centre near home. Kavita is a trained caregiver looking for work nearby. Call Saathi Seva as any of them.'"),
 });
 
 const PersonasInput = z.object({
@@ -50,10 +50,13 @@ const PersonasInput = z.object({
     age: z.number().int().min(16).max(90),
     area: z.string().describe("A real locality in the place; reuse the exact same name in build_map areas"),
     occupation: z.string(),
+    label: z.string().max(28).describe("The chip on their card: their role in 1 to 4 words, e.g. 'Son in another city', 'Retired', 'Caregiver', 'Rice mill owner'. A role, never their occupation plus area."),
+    call_reason: z.string().max(45).describe("Why they call, in 2 to 6 words, for the 'Call as' picker, e.g. 'Attendant for his mother', 'Day centre near home'"),
     story: z.string().describe("Two or three sentences about their situation today"),
+    about: z.array(z.string().max(220)).min(2).max(3).describe("Three short paragraphs for their persona page, in English: who they are and where; their situation; then '<First name> calls <bot name> to …'"),
     need: z.string().describe("What they want from the bot, in their terms"),
     quote: z.string().describe("A short line in their own voice"),
-    traits: z.array(z.string().max(60)).min(3).max(3).describe("Three short facts shown on the persona card, e.g. '34, runs a tea stall', 'Lives in Bhawarkua', 'Needs cold storage nearby'"),
+    traits: z.array(z.string().max(55)).min(3).max(4).describe("Three or four short facts shown on the persona card, each under 50 characters: age and where, their situation, what they want, e.g. '38, works in Bengaluru', 'His mother, 72, lives alone in Kothrud', 'Wants someone to help her a few hours every day'"),
     questions: z.array(z.string()).min(2).max(3).describe("Two or three questions this persona might ask the bot, written in the bot's language (shown as 'Questions they might ask')"),
     gender: z.enum(["female", "male"]),
     photo_prompt: z.string().describe("Photorealistic portrait prompt: age, look, clothing, setting from their life, natural light, face clearly visible, no text or logos"),
@@ -248,7 +251,7 @@ export async function runTool(name: string, rawInput: unknown, project: Project,
       }
       case "set_personas": {
         const { personas } = input as z.infer<typeof PersonasInput>;
-        const dirty = checkClean(personas.flatMap((p) => [p.story, p.need, p.quote, ...p.traits, ...p.questions]));
+        const dirty = checkClean(personas.flatMap((p) => [p.story, p.need, p.quote, ...p.traits, ...p.questions, ...p.about]));
         if (dirty) return { ok: false, result: dirty, summary: "Needs another try" };
         a.personas = personas;
         a.photos = Object.fromEntries(Object.entries(a.photos ?? {}).filter(([id]) => personas.some((p) => p.id === id)));

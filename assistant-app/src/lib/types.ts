@@ -38,7 +38,10 @@ export interface Persona {
   quote: string;
   gender: "female" | "male";
   photo_prompt: string;
-  traits?: string[]; // three short facts for the persona card
+  traits?: string[]; // 3 or 4 short facts for the persona card
+  label?: string; // the card's chip: a short role, 1 to 4 words ("Son in another city"); library standard
+  call_reason?: string; // why they call, for the "Call as Persona" picker ("Attendant for his mother")
+  about?: string[]; // three short paragraphs for the persona modal
   questions?: string[]; // sample questions, in the bot's language
 }
 

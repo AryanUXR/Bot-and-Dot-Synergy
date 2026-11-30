@@ -1,35 +1,29 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import clsx from "clsx";
-import { Phone, Map as MapIcon } from "lucide-react";
+import { Phone } from "lucide-react";
 import type { Assets } from "@/lib/types";
-import BotPanel from "./BotPanel";
+import LibraryBotPage from "./LibraryBotPage";
 
 const MapView = dynamic(() => import("./MapView"), { ssr: false, loading: () => <div className="skeleton h-full w-full rounded-none" /> });
 
+// A shared prototype: the bot page in the Dots library standard (LibraryBotPage), and the dot map.
 export default function SharePage({ projectId, assets }: { projectId: string; assets: Assets }) {
-  const tabs = [assets.bot && "bot", assets.map && "map"].filter(Boolean) as ("bot" | "map")[];
-  const [tab, setTab] = useState<"bot" | "map">(tabs[0] ?? "map");
-  if (!tabs.length) {
-    return <div className="grid min-h-screen place-items-center p-8 text-center text-muted">This prototype is still being built. Check back soon.</div>;
+  const hasBot = !!(assets.bot && assets.personas?.length);
+  const [tab, setTab] = useState<"bot" | "map">(hasBot ? "bot" : "map");
+  if (!hasBot && !assets.map) {
+    return <div className="grid min-h-screen place-items-center bg-white p-8 text-center text-[#334155]">This prototype is still being built. Check back soon.</div>;
   }
+  if (tab === "bot" && hasBot) return <LibraryBotPage projectId={projectId} assets={assets} onMap={assets.map ? () => setTab("map") : undefined} />;
   return (
-    <main className="flex h-screen flex-col bg-canvas">
-      {tabs.length > 1 && (
-        <div className="absolute right-4 top-5 z-[1000] flex gap-1 rounded-xl bg-panel/95 p-1 shadow-pop">
-          {tabs.map((t) => (
-            <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}
-              className={clsx("flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium", tab === t ? "bg-brand text-white" : "text-ink-2 hover:bg-wash")}>
-              {t === "bot" ? <Phone className="h-3.5 w-3.5" /> : <MapIcon className="h-3.5 w-3.5" />}{t === "bot" ? "Call the bot" : "See the map"}
-            </button>
-          ))}
-        </div>
+    <main className="relative h-screen bg-white">
+      {hasBot && (
+        <button type="button" onClick={() => setTab("bot")}
+          className="absolute right-4 top-4 z-[1000] inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-[#0B63CE] to-[#0A3D8F] px-4 text-sm font-semibold text-white shadow-lg">
+          <Phone className="h-4 w-4" /> Call the bot
+        </button>
       )}
-      <div className="relative min-h-0 flex-1 overflow-y-auto">
-        {tab === "bot" && assets.bot ? <BotPanel projectId={projectId} assets={assets} publicView /> :
-          assets.map ? <div className="absolute inset-0"><MapView map={assets.map} schema={assets.schema} personas={assets.personas} /></div> : null}
-      </div>
+      {assets.map && <div className="absolute inset-0"><MapView map={assets.map} schema={assets.schema} personas={assets.personas} /></div>}
     </main>
   );
 }

@@ -2,7 +2,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { photoRefs } from "@/lib/store";
 import { resolveShared } from "@/lib/share";
+import { Public_Sans, Titillium_Web } from "next/font/google";
 import SharePage from "@/components/SharePage";
+
+// The Dots library fonts (starter/library/src/index.css).
+const heading = Titillium_Web({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-heading" });
+const body = Public_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 // A shared prototype: /p/<share name> (or the project id). The preview card is opengraph-image.tsx.
 type Props = { params: Promise<{ id: string }> };
@@ -20,5 +25,9 @@ export default async function Share({ params }: Props) {
   if (!p?.assets.brief) notFound();
   const { brief, personas, schema, map, bot } = p.assets;
   const photos = await photoRefs(p);
-  return <SharePage projectId={p.id} assets={{ brief, personas, schema, map, photos, bot: bot ? { ...bot, agent_id: "", prompt: undefined } : undefined }} />;
+  return (
+    <div className={`${heading.variable} ${body.variable}`}>
+      <SharePage projectId={p.id} assets={{ brief, personas, schema, map, photos, bot: bot ? { ...bot, agent_id: "", prompt: undefined } : undefined }} />
+    </div>
+  );
 }

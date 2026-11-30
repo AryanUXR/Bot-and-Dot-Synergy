@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215.294118 25% 26.666667%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215.000000 27.906977% 16.862745%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215.000000 27.906977% 16.862745%;
+
+    --primary: 215.000000 27.906977% 16.862745%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215.000000 27.906977% 16.862745%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 25% 27%;
+
+    --accent: 215 20% 65%;
+    --accent-foreground: 215.000000 27.906977% 16.862745%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.285714 31.818182% 91.372549%;
+    --input: 214.285714 31.818182% 91.372549%;
+    --ring: 215 20% 65%;
+
+    --radius: 0.75rem;
+    --dot-ink: 0 0% 0%;
+
+    /* Blue Dots Brand Colors */
+    --teal: 215.000000 27.906977% 16.862745%;
+    --dark-teal: 215.000000 27.906977% 16.862745%;
+    --electric-blue: 215 20% 65%;
+    --brand-yellow: 215 20% 65%;
+    --bright-grey: 214.285714 31.818182% 91.372549%;
+    --lavender: 215 20% 65%;
+    --slate-grey: 215.294118 25% 26.666667%;
+
+    /* Gradients */
+    --gradient-persona-overlay: linear-gradient(135deg, rgb(31 41 55 / 0.94), rgb(55 65 81 / 0.92));
+    --gradient-teal-yellow: linear-gradient(135deg, #1F2937, #374151);
+    --gradient-blue-lavender: linear-gradient(135deg, #1F2937, #374151);
+    --gradient-teal-dark: linear-gradient(135deg, #1F2937, #374151);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 215 20% 65%;
+    --sidebar-primary-foreground: 215.000000 27.906977% 16.862745%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 215.000000 27.906977% 16.862745%;
+    --sidebar-border: 210 40% 96%;
+    --sidebar-ring: 215 20% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Public Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Titillium Web', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Titillium Web', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Public Sans', sans-serif;
+  }
+
+  .gradient-teal-yellow {
+    background: var(--gradient-teal-dark);
+  }
+
+  .gradient-blue-lavender {
+    background: var(--gradient-teal-dark);
+  }
+
+  .gradient-lavender-blue {
+    background: var(--gradient-teal-dark);
+  }
+
+  .gradient-teal-dark {
+    background: var(--gradient-teal-dark);
+  }
+
+  .gradient-dark-teal {
+    background: var(--gradient-teal-dark);
+  }
+
+  .text-gradient-teal {
+    background: var(--gradient-teal-dark);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--bright-grey));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--slate-grey));
+  border-radius: 3px;
+}

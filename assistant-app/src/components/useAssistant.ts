@@ -19,6 +19,7 @@ export function useAssistant(initialId: string | null) {
   const [name, setName] = useState<string | null>(null);
   const [guest, setGuest] = useState(true);
   const abortRef = useRef<AbortController | null>(null);
+  const genRef = useRef(0);
   const startedRef = useRef<string | null>(null);
 
   const refreshList = useCallback(async () => {
@@ -69,6 +70,8 @@ export function useAssistant(initialId: string | null) {
     setProject((p) => ({ id, title: p?.title ?? msg.slice(0, 42), ui: [...(p?.ui ?? []), user, asst], assets: p?.assets ?? {} }));
     if (!project) { startedRef.current = id; window.history.pushState(null, "", `/c/${id}`); }
     setStreaming(true);
+    const gen = ++genRef.current; // a newer message takes over; this one's late events stay quiet
+    const current = () => genRef.current === gen;
     const ac = new AbortController();
     abortRef.current = ac;
     try {
@@ -97,8 +100,10 @@ export function useAssistant(initialId: string | null) {
     } catch (e) {
       if ((e as Error).name !== "AbortError") setError((e as Error).message);
     } finally {
-      setStreaming(false); setRunning(null);
-      patchLast((parts) => parts.map((x) => (x.type === "tool" && x.status === "running" ? { ...x, status: "error", summary: "Stopped" } : x)));
+      if (current()) {
+        setStreaming(false); setRunning(null);
+        patchLast((parts) => parts.map((x) => (x.type === "tool" && x.status === "running" ? { ...x, status: "error", summary: "Stopped" } : x)));
+      }
       refreshList();
     }
 
@@ -145,7 +150,7 @@ export function useAssistant(initialId: string | null) {
           setFresh((s) => new Set(s).add(e.kind));
           break;
         case "journey":
-          setProject((p) => (p ? { ...p, journey: e.data } : p));
+          if (current()) setProject((p) => (p ? { ...p, journey: e.data } : p));
           break;
         case "start": // use the server's id for the reply, so feedback on it can be saved
           setProject((p) => {
@@ -160,7 +165,10 @@ export function useAssistant(initialId: string | null) {
           setProject((p) => (p ? { ...p, title: e.title } : p));
           break;
         case "error":
-          setError(e.message);
+          if (current()) setError(e.message);
+          break;
+        case "reply_done": // the reply is saved: let the person send again while suggestions load
+          if (current()) { setStreaming(false); setRunning(null); }
           break;
       }
     }

@@ -153,6 +153,7 @@ export type StreamEvent =
   | { type: "asset"; kind: AssetKind; data: unknown }
   | { type: "title"; title: string }
   | { type: "journey"; data: import("./journey").Journey }
+  | { type: "reply_done" } // the reply is saved; the person can send again while suggestions load
   | { type: "done" }
   | { type: "error"; message: string };
 

@@ -9,8 +9,8 @@ import net from "node:net";
 // 2. A plain fetch first. If the page is a script-heavy app with almost no text, a page-rendering
 //    service (Jina Reader) renders it; that service sees the address, never anything else.
 // 3. The text is cut to about 12,000 characters and handed to the model as untrusted content.
-// Some government sites (like the PM Internship portal) only answer Indian addresses, so the
-// fetch runs in the Mumbai region (app/api/link/route.ts).
+// Some government sites (like the PM Internship portal) only answer Indian addresses; KNOWN
+// below covers the ones we have a captured source for.
 
 export interface LinkResult { ok: boolean; url: string; domain: string; title?: string; text: string; via?: "direct" | "rendered" | "known"; error?: string }
 

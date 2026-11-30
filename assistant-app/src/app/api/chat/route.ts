@@ -87,11 +87,23 @@ export async function POST(req: Request) {
   if (!config.anthropicKey) return Response.json({ error: "The assistant's API key isn't set up yet." }, { status: 503 });
 
   const body = (await req.json().catch(() => ({}))) as { projectId?: string; message?: string; attachments?: string[] };
-  // Files attached with this message (uploaded first through /api/upload).
+  // Everything the reply needs from the store is read at once: each read is a network round trip,
+  // and doing them one after another used to add seconds before the model even started.
   const ids = Array.isArray(body.attachments) ? body.attachments.filter((x) => typeof x === "string").slice(0, MAX_FILES) : [];
+  const day = new Date().toISOString().slice(0, 10);
+  const net = s.guest && NETWORK_LIMIT > 0 ? `net:${networkId(req)}:${day}` : null;
+  const msgsKey = `msgs:${s.workspace}:${day}`;
+  const [rawUploads, usageToday, netCount, msgCount, loaded] = await Promise.all([
+    Promise.all(ids.map((fid) => kvGet(`upload:${fid}`).catch(() => null))),
+    getDailyUsage(day).catch(() => null),
+    net ? count(net) : Promise.resolve(0),
+    DAILY_LIMIT > 0 ? count(msgsKey) : Promise.resolve(0),
+    body.projectId ? getProject(body.projectId) : Promise.resolve(null),
+  ]);
+
+  // Files attached with this message (uploaded first through /api/upload).
   const files: Upload[] = [];
-  for (const fid of ids) {
-    const raw = await kvGet(`upload:${fid}`).catch(() => null);
+  for (const raw of rawUploads) {
     const u = raw ? (JSON.parse(raw) as Upload) : null;
     if (u && u.ws === s.workspace) files.push(u);
   }
@@ -102,24 +114,20 @@ export async function POST(req: Request) {
 
   // Spending guards: a total daily budget for everyone, a cap per person, and for guests a cap
   // per network (so clearing cookies doesn't reset it).
-  const day = new Date().toISOString().slice(0, 10);
-  const spent = (await getDailyUsage(day).catch(() => null))?.usd ?? 0;
+  const spent = usageToday?.usd ?? 0;
   if (DAILY_BUDGET_USD > 0 && spent >= DAILY_BUDGET_USD) {
     return Response.json({ error: "The assistant has reached today's usage limit and is resting until midnight UTC (5:30 a.m. in India). Please come back then." }, { status: 503 });
   }
-  if (s.guest && NETWORK_LIMIT > 0) {
-    const net = `net:${networkId(req)}:${day}`;
-    if ((await count(net)) >= NETWORK_LIMIT) {
-      return Response.json({ error: "Too many messages from this network today. Sign in to keep going, or come back tomorrow." }, { status: 429 });
-    }
-    await bump(net).catch((e) => console.error("[cap]", e));
+  if (net && netCount >= NETWORK_LIMIT) {
+    return Response.json({ error: "Too many messages from this network today. Sign in to keep going, or come back tomorrow." }, { status: 429 });
   }
-  if (DAILY_LIMIT > 0 && (await count(`msgs:${s.workspace}:${day}`)) >= DAILY_LIMIT) {
+  if (DAILY_LIMIT > 0 && msgCount >= DAILY_LIMIT) {
     return Response.json({ error: `You've reached today's limit of ${DAILY_LIMIT} messages. It resets at midnight UTC. Ask the EkStep team if you need more.` }, { status: 429 });
   }
-  await bump(`msgs:${s.workspace}:${day}`).catch((e) => console.error("[cap]", e));
+  // The counters are written while the reply streams; the stream waits for them before it closes.
+  const counted = Promise.all([net ? bump(net) : null, bump(msgsKey)]).catch((e) => console.error("[cap]", e));
 
-  let project: Project | null = body.projectId ? await getProject(body.projectId) : null;
+  let project: Project | null = loaded;
   if (project && project.workspace !== s.workspace) return Response.json({ error: "Not found." }, { status: 404 });
   if (!project) {
     project = {
@@ -172,6 +180,17 @@ export async function POST(req: Request) {
       const gate = new ReplyGate((t) => { lastText().text += t; emit({ type: "text", delta: t }); }, client, config.model, () => [...(p.links ?? []), ...(p.docs ?? [])]);
       const reader = linkReader(new URL(req.url).origin);
       const corrections: string[] = [];
+      let superseded = false;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (corrections.length) {
+          p.note = [...new Set(corrections)].slice(0, 6).join("; ") + ".";
+          console.warn(`[guard] ${p.id}: corrected ${corrections.length} problem(s)`);
+        }
+        assistant.parts = parts.filter((x) => !(x.type === "text" && !x.text.trim()));
+      };
       emit({ type: "start", message_id: assistant.id });
       emit({ type: "title", title: p.title });
 
@@ -255,6 +274,12 @@ export async function POST(req: Request) {
           (p.transcript as BMsg[]).push({ role: "user", content: results });
           await saveProject(p);
         }
+        // The reply is complete: save it and let the person type again while the journey
+        // (stage and suggested replies) is worked out below.
+        finish();
+        await saveProject(p).catch((e) => console.error("[save]", e));
+        emit({ type: "reply_done" });
+
         // Update the journey from this exchange and send the stage and suggested replies.
         const reply = parts.filter((x) => x.type === "text").map((x) => (x as { text: string }).text).join("\n");
         if (reply.trim()) {
@@ -262,16 +287,20 @@ export async function POST(req: Request) {
             classifyJourney(client, p.journey ?? EMPTY_SIGNALS, p.assets, text, reply),
             new Promise<null>((r) => setTimeout(() => r(null), 8000)),
           ]);
-          if (j) {
+          // If the person already sent another message, that turn owns the project now: don't overwrite it.
+          const latest = await getProject(p.id).catch(() => null);
+          if (latest && latest.ui[latest.ui.length - 1]?.id !== assistant.id) superseded = true;
+          const ju: Usage | null = j ? { calls: 1, input: j.usage.input, cache_read: 0, cache_write: 0, output: j.usage.output, usd: (j.usage.input * 0.1 + j.usage.output * 0.5) / 1e6 } : null;
+          if (ju) addDailyUsage(ju).catch(() => {});
+          if (superseded) { /* the newer turn saves the project */ }
+          else if (j && ju) {
             p.journey = j.signals;
             p.journey_view = j.journey;
-            const ju: Usage = { calls: 1, input: j.usage.input, cache_read: 0, cache_write: 0, output: j.usage.output, usd: (j.usage.input * 0.1 + j.usage.output * 0.5) / 1e6 };
             p.usage = addUsage(p.usage, ju);
-            addDailyUsage(ju).catch(() => {});
           } else {
             p.journey_view = deriveJourney(p.journey ?? EMPTY_SIGNALS, p.assets);
           }
-          emit({ type: "journey", data: p.journey_view });
+          if (!superseded && p.journey_view) emit({ type: "journey", data: p.journey_view });
         }
       } catch (e) {
         console.error("[chat]", e);
@@ -291,12 +320,9 @@ export async function POST(req: Request) {
         const last = t[t.length - 1];
         if (last?.role === "assistant" && Array.isArray(last.content) && last.content.some((b) => (b as { type: string }).type === "tool_use")) t.pop();
       } finally {
-        if (corrections.length) {
-          p.note = [...new Set(corrections)].slice(0, 6).join("; ") + ".";
-          console.warn(`[guard] ${p.id}: corrected ${corrections.length} problem(s)`);
-        }
-        assistant.parts = parts.filter((x) => !(x.type === "text" && !x.text.trim()));
-        await saveProject(p).catch((e) => console.error("[save]", e));
+        finish();
+        if (!superseded) await saveProject(p).catch((e) => console.error("[save]", e));
+        await counted;
         emit({ type: "done" });
         closed = true;
         try { controller.close(); } catch {}

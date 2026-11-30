@@ -1,10 +1,9 @@
 import { linkKey, readLink } from "@/lib/links";
 
-// Reads one web page for the chat (lib/links.ts). Runs in Mumbai because some Indian government
-// sites only answer Indian addresses. Only the chat route calls it, with a key derived from the
-// server's secret, so it can't be used as an open proxy.
+// Reads one web page for the chat (lib/links.ts). Only the chat route calls it, with a key derived
+// from the server's secret, so it can't be used as an open proxy. It runs in the project's region
+// (vercel.json); the Hobby plan has one region for every function.
 export const runtime = "nodejs";
-export const preferredRegion = "bom1";
 export const maxDuration = 45;
 
 export async function POST(req: Request) {

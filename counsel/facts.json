@@ -1,11 +1,14 @@
 {
- "about": "Every figure the Blue Dots assistant may state. Each fact carries the exact sentence from the source (evidence) and, where the place is not in that sentence, the sentence that names the place (place_evidence). counsel/check_facts.mjs checks every quote against counsel/sources and every number in the claim against the quotes. Edit this file, run the check, then bake. 'note' is shown to the assistant; 'editor_note' is for the team only and is not baked.",
+ "about": "Every figure the Blue Dots assistant may state. Each fact carries the exact sentence from the source (evidence) and, where the place is not in that sentence, the sentence that names the place (place_evidence). counsel/check_facts.mjs checks every quote against counsel/sources and every number in the claim against the quotes. Edit this file, run the check, then bake. 'note' is shown to the assistant; 'editor_note' is for the team only and is not baked. Rows with superseded_by are kept for the record but left out of the assistant's table: the Wadhwani Update (WU, cumulative to 4 November 2026) is the newest source for counts and results, per the comms team's Reference Index (knowledge-base/index.md).",
  "sources": {
   "KD": "blue-dots-ai-economy-key-details.txt",
   "GZ": "ghaziabad-future-ready-deck.txt",
   "PQ": "blue-dots-personas-and-question-map.txt",
   "DS": "docs-site-selected-pages.txt",
-  "PMIS": "pm-internship-scheme.txt"
+  "PMIS": "pm-internship-scheme.txt",
+  "WU": "../../knowledge-base/library/wadhwani-update.md",
+  "LI": "../../knowledge-base/library/leading-indicators-note.md",
+  "UC": "../../knowledge-base/library/use-cases.md"
  },
  "places": [
   "Ghaziabad",
@@ -49,7 +52,8 @@
      "src": "KD",
      "text": "In Ghaziabad, fewer than 10% of MSMEs surfaced over 12,000 jobs, and 16,000 job seekers became visible."
     }
-   ]
+   ],
+   "superseded_by": "F200, F203, F211"
   },
   {
    "id": "F3",
@@ -71,7 +75,8 @@
     "text": "IN GHAZIABAD ACROSS 200 DISTRICTS IF SCALED UP MSME jobs that become discoverable"
    },
    "note": "KD gives no district; the GZ deck shows it for Ghaziabad.",
-   "editor_note": "Pranay's research paper uses a different operational figure (70% within 15 km); not in these sources."
+   "editor_note": "Pranay's research paper uses a different operational figure (70% within 15 km); not in these sources.",
+   "superseded_by": "F208"
   },
   {
    "id": "F4",
@@ -92,7 +97,8 @@
     "src": "GZ",
     "text": "IN GHAZIABAD ACROSS 200 DISTRICTS MSMEs productive hours"
    },
-   "note": "KD gives no district; the GZ deck shows it for Ghaziabad."
+   "note": "KD gives no district; the GZ deck shows it for Ghaziabad.",
+   "superseded_by": "F209"
   },
   {
    "id": "F5",
@@ -194,7 +200,8 @@
    "place_evidence": {
     "src": "KD",
     "text": "AIMO in Ghaziabad declared its ambition"
-   }
+   },
+   "superseded_by": "F212"
   },
   {
    "id": "F11",
@@ -304,7 +311,8 @@
      "text": "In Hubli-Dharwad, 16,000 jobs and 8,000 candidates are on the map, and one MSME association put nearly 900 jobs online in four hours."
     }
    ],
-   "editor_note": "Pranay's research paper drops the 900-jobs figure as unverified."
+   "editor_note": "Pranay's research paper drops the 900-jobs figure as unverified.",
+   "superseded_by": "F201, F204, F220"
   },
   {
    "id": "F22",
@@ -370,7 +378,8 @@
      "src": "KD",
      "text": "Training organisations in Hubli-Dharwad cut mobilisation costs by up to 80%"
     }
-   ]
+   ],
+   "superseded_by": "F210"
   },
   {
    "id": "F30",
@@ -1492,6 +1501,371 @@
     {
      "src": "DS",
      "text": "What success looks like at 90 days"
+    }
+   ]
+  },
+  {
+   "id": "F200",
+   "places": [
+    "Ghaziabad"
+   ],
+   "topic": "live profiles, voice campaign, latest counts",
+   "claim": "In Ghaziabad, 14,640 youth have a live profile, 12,695 of them through the voice campaign, cumulative to 4 November 2026.",
+   "cite": "WU: The numbers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "14,640 youth in Ghaziabad and 17,951 in Dharwad have a live profile"
+    },
+    {
+     "src": "WU",
+     "text": "Of which through the voice campaign | 12,695 | 9,731 | 22,426"
+    },
+    {
+     "src": "WU",
+     "text": "Cumulative from each district's go-live to 4 November 2026. Ghaziabad went live in December 2025 and Dharwad in May 2025."
+    }
+   ]
+  },
+  {
+   "id": "F201",
+   "places": [
+    "Hubli-Dharwad"
+   ],
+   "topic": "live profiles, voice campaign, latest counts",
+   "claim": "In Dharwad, 17,951 youth have a live profile, 9,731 of them through the voice campaign, cumulative to 4 November 2026.",
+   "cite": "WU: The numbers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "14,640 youth in Ghaziabad and 17,951 in Dharwad have a live profile"
+    },
+    {
+     "src": "WU",
+     "text": "Of which through the voice campaign | 12,695 | 9,731 | 22,426"
+    },
+    {
+     "src": "WU",
+     "text": "Cumulative from each district's go-live to 4 November 2026. Ghaziabad went live in December 2025 and Dharwad in May 2025."
+    }
+   ]
+  },
+  {
+   "id": "F202",
+   "places": [
+    "Across the pilots",
+    "Ghaziabad",
+    "Hubli-Dharwad"
+   ],
+   "topic": "live profiles, voice campaign, latest counts, both districts",
+   "claim": "Across Ghaziabad and Dharwad together, 32,591 youth have a live profile, 22,426 of them through the voice campaign, cumulative to 4 November 2026.",
+   "cite": "WU: The numbers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Youth with a live profile | 14,640 | 17,951 | 32,591"
+    },
+    {
+     "src": "WU",
+     "text": "Of which through the voice campaign | 12,695 | 9,731 | 22,426"
+    },
+    {
+     "src": "WU",
+     "text": "Cumulative from each district's go-live to 4 November 2026. Ghaziabad went live in December 2025 and Dharwad in May 2025."
+    }
+   ]
+  },
+  {
+   "id": "F203",
+   "places": [
+    "Ghaziabad"
+   ],
+   "topic": "job openings, MSMEs, latest counts",
+   "claim": "In Ghaziabad, about 10% of MSMEs have surfaced 14,047 job openings, cumulative to 4 November 2026.",
+   "cite": "WU: The numbers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Job Openings from 10% MSMEs | 14,047 | 21,265 | 35,312"
+    },
+    {
+     "src": "WU",
+     "text": "Cumulative from each district's go-live to 4 November 2026. Ghaziabad went live in December 2025 and Dharwad in May 2025."
+    }
+   ]
+  },
+  {
+   "id": "F204",
+   "places": [
+    "Hubli-Dharwad"
+   ],
+   "topic": "job openings, MSMEs, latest counts",
+   "claim": "In Dharwad, about 10% of MSMEs have surfaced 21,265 job openings, cumulative to 4 November 2026.",
+   "cite": "WU: The numbers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Job Openings from 10% MSMEs | 14,047 | 21,265 | 35,312"
+    },
+    {
+     "src": "WU",
+     "text": "Cumulative from each district's go-live to 4 November 2026. Ghaziabad went live in December 2025 and Dharwad in May 2025."
+    }
+   ]
+  },
+  {
+   "id": "F205",
+   "places": [
+    "Across the pilots",
+    "Ghaziabad",
+    "Hubli-Dharwad"
+   ],
+   "topic": "job openings, MSMEs, latest counts, both districts",
+   "claim": "Across Ghaziabad and Dharwad together, about 10% of MSMEs have surfaced 35,312 job openings, cumulative to 4 November 2026.",
+   "cite": "WU: The numbers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Job Openings from 10% MSMEs | 14,047 | 21,265 | 35,312"
+    },
+    {
+     "src": "WU",
+     "text": "Cumulative from each district's go-live to 4 November 2026. Ghaziabad went live in December 2025 and Dharwad in May 2025."
+    }
+   ]
+  },
+  {
+   "id": "F206",
+   "places": [
+    "Ghaziabad",
+    "Hubli-Dharwad"
+   ],
+   "topic": "go-live dates",
+   "claim": "Ghaziabad went live in December 2025 and Dharwad in May 2025.",
+   "cite": "WU: The numbers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Cumulative from each district's go-live to 4 November 2026. Ghaziabad went live in December 2025 and Dharwad in May 2025."
+    }
+   ]
+  },
+  {
+   "id": "F207",
+   "places": [
+    "Ghaziabad"
+   ],
+   "topic": "voice share of live profiles",
+   "claim": "In Ghaziabad, voice brought in 87% of the youth with a live profile; the rest created theirs directly on the app.",
+   "cite": "WU: Seekers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Voice brought in 87% of them in Ghaziabad and 47% in Dharwad. Rest were created directly on the app by the users."
+    }
+   ],
+   "note": "The Wadhwani Update's 47% for Dharwad does not match its own table (9,731 of 17,951), so Dharwad's share is left out; give Dharwad's counts (F201) instead."
+  },
+  {
+   "id": "F208",
+   "places": [
+    "Across the pilots",
+    "Ghaziabad",
+    "Hubli-Dharwad"
+   ],
+   "topic": "applications within 5 km, proximity",
+   "claim": "In both Ghaziabad and Dharwad, over 70% of applications went to opportunities within 5 km of home.",
+   "cite": "WU: Seekers",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "In both Ghaziabad and Dharwad, over 70% of applications went to opportunities within 5 km of home."
+    }
+   ]
+  },
+  {
+   "id": "F209",
+   "places": [
+    "Across the pilots"
+   ],
+   "topic": "targeted placement drives against job fairs",
+   "claim": "Targeted drives for specific roles converted over 50% of candidates, against under 5% at broad job fairs, where typically 2 to 5% leave with a placement offer.",
+   "cite": "WU: Job starts and referrals",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "The placement rates of targeted drives for specific roles converted over 50% of candidates, against under 5% at broad job fairs, where typically 2 to 5% leave with a placement offer."
+    }
+   ]
+  },
+  {
+   "id": "F210",
+   "places": [
+    "Across the pilots",
+    "Ghaziabad",
+    "Hubli-Dharwad"
+   ],
+   "topic": "mobilisation cost, discovery time, training organisations",
+   "claim": "Training and counselling organisations in Ghaziabad and Dharwad cut mobilisation costs by over 80%, and discovery time fell from over two weeks to under a day.",
+   "cite": "WU: Employers and MSMEs",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Training and counselling organisations in Ghaziabad and Dharwad cut mobilisation costs by over 80%, and discovery time fell from over two weeks to under a day."
+    }
+   ]
+  },
+  {
+   "id": "F211",
+   "places": [
+    "Ghaziabad"
+   ],
+   "topic": "MSMEs surfaced jobs, national platforms",
+   "claim": "Fewer than 10% of Ghaziabad's MSMEs surfaced over 12,000 jobs, when national platforms showed 97.",
+   "cite": "WU: Employers and MSMEs",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Fewer than 10% of Ghaziabad's MSMEs surfaced over 12,000 jobs, when national platforms showed 97."
+    }
+   ]
+  },
+  {
+   "id": "F212",
+   "places": [
+    "Across the pilots"
+   ],
+   "topic": "aggregated demand, MSME association, shortlisting",
+   "claim": "When an MSME association pooled the Blue Dots of its first 20 members, a startup offered a significant discount on shortlisting and placement, and shortlisting took under a day against over a week.",
+   "cite": "WU: Employers and MSMEs",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "When an MSME association pooled the Blue Dots of its first 20 members, a startup offered a significant discount on shortlisting and placement, and shortlisting took under a day against over a week."
+    }
+   ]
+  },
+  {
+   "id": "F213",
+   "places": [
+    "Startup pilots"
+   ],
+   "topic": "startup funding, investors, Caret Capital",
+   "claim": "Caret Capital, a VC firm, is building an investment thesis for informal markets based on the Blue Dots approach, and funded 3 of the 12 startups that piloted on Blue Dots under an accelerator cohort.",
+   "cite": "WU: Employers and MSMEs",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Caret Capital, a VC firm, is building an investment thesis for informal markets based on the Blue DotsAI Economy approachand. 3 of the 12 startups that piloted on Blue Dots under an accelerator cohort were funded by them."
+    }
+   ]
+  },
+  {
+   "id": "F214",
+   "places": [
+    "Across the pilots"
+   ],
+   "topic": "retention, jobs near home",
+   "claim": "Head Held High, a partner foundation, reported six-month retention rising from about 30% to 72% as people were placed closer to home.",
+   "cite": "WU: Employers and MSMEs",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Head Held High, a foundation that works as a partner, reported six-month retention rising from about 30% to 72% as people were placed closer to home."
+    }
+   ]
+  },
+  {
+   "id": "F215",
+   "places": [
+    "National"
+   ],
+   "topic": "Uttar Pradesh scale-up",
+   "claim": "Uttar Pradesh, a state of 24 crore people, is taking the Blue Dots approach to scale, led by the state's Industries Department and linked to a skill training and employment zone scheme launched in October 2026.",
+   "cite": "WU: What it could mean at scale",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "A state of 24 crore people, visible on shared rails: Uttar Pradesh, India's most populous state and home to roughly as many people as Nigeria, is taking the Blue Dotsᴬᴵ approach to scale. The effort is led by the state's Industries Department and linked to the Sardar Vallabhbhai Patel Skill Training and Employment Zone Development Scheme, which the Chief Minister launched in October 2026."
+    }
+   ]
+  },
+  {
+   "id": "F216",
+   "places": [
+    "National"
+   ],
+   "topic": "informal workforce, demographic window",
+   "claim": "88% of India's workforce works informally, mostly in local markets, and the working-age share of the population peaks around 2031.",
+   "cite": "WU: What it could mean at scale",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "88% of India's workforce works informally, mostly in local markets where demand is digitally dark, and the working-age share of the population peaks around 2031."
+    }
+   ]
+  },
+  {
+   "id": "F217",
+   "places": [
+    "National"
+   ],
+   "topic": "MSMEs, GDP, size",
+   "claim": "India's 7.47 crore MSMEs generate about 31% of GDP yet employ fewer than five people each on average.",
+   "cite": "WU: What it could mean at scale",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "India's 7.47 crore MSMEs generate about 31% of GDP yet employ fewer than five people each on average"
+    }
+   ]
+  },
+  {
+   "id": "F218",
+   "places": [
+    "Across the pilots"
+   ],
+   "topic": "voice agent rules, job search radius, call length",
+   "claim": "The voice assistant searched for jobs within a 20 km radius, saved nothing without the caller's spoken consent, and capped calls at 15 minutes.",
+   "cite": "WU: Where AI, rules and staff came in",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "a 20 km job search radius; nothing saved without the caller's spoken consent;"
+    },
+    {
+     "src": "WU",
+     "text": "calls capped at 15 minutes."
+    }
+   ]
+  },
+  {
+   "id": "F219",
+   "places": [
+    "Across the pilots"
+   ],
+   "topic": "staff review of voice calls",
+   "claim": "Reviewers listened to at least 50 calls a week and checked transcripts regularly; staff did not enter data during calls.",
+   "cite": "WU: Where AI, rules and staff came in",
+   "evidence": [
+    {
+     "src": "WU",
+     "text": "Reviewers listened to at least 50 calls a week and checked transcripts regularly. Staff did not enter data during calls"
+    }
+   ]
+  },
+  {
+   "id": "F220",
+   "places": [
+    "Hubli-Dharwad"
+   ],
+   "topic": "MSME association, jobs online",
+   "claim": "In Hubli-Dharwad, one MSME association put nearly 900 jobs online in four hours.",
+   "cite": "KD p.7",
+   "evidence": [
+    {
+     "src": "KD",
+     "text": "In Hubli-Dharwad, 16,000 jobs and 8,000 candidates are on the map, and one MSME association put nearly 900 jobs online in four hours."
     }
    ]
   }

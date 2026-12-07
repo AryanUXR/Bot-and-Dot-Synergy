@@ -18,8 +18,8 @@ async function run(name: string, reply: string, client: Fake, expect: (shown: st
 
 const results = await Promise.all([
   run("Clean reply streams with readable markers",
-    "In Ghaziabad, national portals listed 97 local jobs [F1]. Over 70% of applications went to jobs within 5 km [F3]. Want more?",
-    failing, (s) => s.includes("[KD p.7]") && s.includes("[KD p.7; GZ slide 9]") && !s.includes("F1")),
+    "In Ghaziabad, national portals listed 97 local jobs [F1]. In both Ghaziabad and Dharwad, over 70% of applications went to opportunities within 5 km of home [F208]. Want more?",
+    failing, (s) => s.includes("[Key Details, p.7]") && s.includes("[Wadhwani Update, Seekers]") && !s.includes("F1") && !/\bKD\b/.test(s)),
   run("Wrong place, correction fails: the bad sentence is dropped",
     "In Ghaziabad, national portals listed 97 local jobs [F1]. In Ghaziabad, applications rose 300% once the district promoted the number [F23]. Would you like more?",
     failing, (s) => s.includes("97") && !s.includes("300%") && s.includes("Would you like more?")),

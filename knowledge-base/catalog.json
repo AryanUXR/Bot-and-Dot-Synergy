@@ -1,0 +1,72 @@
+{
+  "drive_folder": "1C9o7DbMhVipyOuT3QhvNFVe41rrr3BGp",
+  "index_doc": "1zgSHdWLV3ZLopVeNga0tXMfbXfxUPfImGpoeOMrSFuw",
+  "last_sync": "2026-12-07",
+  "documents": [
+    {
+      "short_name": "Key Details",
+      "file": "library/key-details.md",
+      "drive_id": "14m-hMjt29Dba4DidTTckB4NS6e9yIZyb",
+      "drive_title": "The Blue Dots^AI Economy_ Key Details-2.pdf",
+      "drive_modified": "2026-11-30T10:44:40Z"
+    },
+    {
+      "short_name": "Key Insights",
+      "file": null,
+      "drive_id": null,
+      "drive_title": null,
+      "drive_modified": null,
+      "note": "Named in the Reference Index but not in the Drive folder as of 7 Dec 2026. Ask the comms team for it."
+    },
+    {
+      "short_name": "Wadhwani Update",
+      "file": "library/wadhwani-update.md",
+      "drive_id": "1PNCxB6gx7jMZS502bQfMHgomZhSsymj-",
+      "drive_title": "[Blue Dots] Wadhwani Update.pdf",
+      "drive_modified": "2026-12-03T06:48:06Z"
+    },
+    {
+      "short_name": "Leading Indicators note",
+      "file": "library/leading-indicators-note.md",
+      "drive_id": "1QL-GleeSLqSDH_x8pBE78tkwZIRda2mx",
+      "drive_title": "From Lagging to Leading Indicators.pdf",
+      "drive_modified": "2026-11-30T07:06:08Z"
+    },
+    {
+      "short_name": "Use Cases",
+      "file": "library/use-cases.md",
+      "drive_id": "1GjsOiricPZtrIog9m0rT31qDYXEROa5S",
+      "drive_title": "Blue Dots Across Use Cases_compressed.pdf",
+      "drive_modified": "2026-11-13T09:12:55Z"
+    },
+    {
+      "short_name": "Ghaziabad deck",
+      "file": "library/ghaziabad-deck.md",
+      "drive_id": "15xshvNUntlH0EgTyNjztRpF1Gz8U-yv1",
+      "drive_title": "[Blue Dots] Ghaziabad Future Ready  .pptx",
+      "drive_modified": "2026-11-30T10:56:46Z"
+    },
+    {
+      "short_name": "EkStep deck",
+      "file": null,
+      "drive_id": "1D6ZwJR0bMQuIDJ6vXacgopfV7EJUmcUJ",
+      "drive_title": "EkStep Copy - [Accelerating AI Diffusion] Blue Dots Economy .pptx",
+      "drive_modified": "2026-11-30T10:44:19Z",
+      "note": "Not copied yet: at 45.6 MB it is over the Drive tool's download limit, and its Drive text has no reliable slide breaks. Download the .pptx locally and extract it with speaker notes."
+    },
+    {
+      "short_name": "Brand Guidelines",
+      "file": "library/brand-guidelines.md",
+      "drive_id": "1OilXgs2zJX4_85VoPMHxlsThqJf1HtTY",
+      "drive_title": "Blue Dots Brand Guidelines.pdf",
+      "drive_modified": "2026-11-17T07:03:35Z"
+    }
+  ],
+  "expected": [
+    "The Economics of Local Discovery (the economy paper)",
+    "Job-seeker agent: Product Requirements",
+    "Job-seeker agent: Setup and Operations Guide",
+    "Employer agent: Product Requirements",
+    "Employer agent: Setup and Operations Guide"
+  ]
+}

@@ -49,7 +49,7 @@ function placesIn(s: string): Set<string> {
 
 // Numbers that are figures (not list numbering, years, helplines, or small counts like "3 personas").
 function figuresIn(s: string): { n: number; strong: boolean }[] {
-  const t = s.replace(/\[[^\]]*\]/g, " ").replace(/\((?:KD|GZ|PQ|DS|PMIS|Link)\b[^)]*\)/g, " ").replace(/\b1800[\s-]?\d{2,3}[\s-]?\d{3,4}\b/g, " ").replace(/^\s*(\d+[.)]|[-*•])\s+/, " ");
+  const t = s.replace(/\[[^\]]*\]/g, " ").replace(/\((?:WU|KD|LI|UC|GZ|BG|PQ|DS|PMIS|Link)\b[^)]*\)/g, " ").replace(/\b1800[\s-]?\d{2,3}[\s-]?\d{3,4}\b/g, " ").replace(/^\s*(\d+[.)]|[-*•])\s+/, " ");
   const out: { n: number; strong: boolean }[] = [];
   const re = /(₹\s?)?(\d[\d,]*(?:\.\d+)?)(\s?(%|per ?cent|lakh|crore|km|x\b|L\b|minutes?|mins?|hours?|days?|weeks?))?/gi;
   for (const m of t.matchAll(re)) {
@@ -147,7 +147,9 @@ export function makeChecker(facts: Fact[], links: () => { text: string }[] = () 
         const guess = [...new Set(known.flatMap(({ n }) => allNums.get(n)!))].slice(0, 4).join(", ");
         issues.push({ kind: "uncited", sentence: s.text, detail: `figure ${known.map((k) => k.n).join(", ")} has no fact id (maybe ${guess})` });
       } else {
-        const strangers = figs.filter(({ n, strong }) => strong && !allNums.has(n));
+        // A large plain number about a real place that matches no row is a rounded or made-up figure
+        // ("about 32,600" for the table's 32,591), so it is flagged like a strong one.
+        const strangers = figs.filter(({ n, strong }) => !allNums.has(n) && (strong || (n >= 1000 && realPlace && !prototype)));
         const aboutBlueDots = scope.size > 0 || /\b(blue dots?|pilot|district|msme|applications?|job seekers?|candidates?)\b/i.test(s.text);
         if (strangers.length && aboutBlueDots) issues.push({ kind: "unknown_figure", sentence: s.text, detail: `${strangers.map((k) => k.n).join(", ")} is not in the facts table` });
       }
@@ -181,13 +183,37 @@ export function fixVoice(s: string): string {
     .replace(/\btrust\b/g, "credibility").replace(/\bTrust\b/g, "Credibility");
 }
 
-// Turn [F23] markers into source markers people can read: [KD p.7–8]. Same marker for repeats.
+// Source codes and the names readers see (the comms team's Reference Index: name documents, never codes).
+const SOURCE_NAMES: Record<string, string> = {
+  WU: "Wadhwani Update",
+  KD: "Key Details",
+  LI: "Leading Indicators note",
+  UC: "Use Cases",
+  GZ: "Ghaziabad deck",
+  BG: "Brand Guidelines",
+  PQ: "EkStep's question map",
+  DS: "Blue Dots docs site",
+  PMIS: "PM Internship Scheme FAQs",
+};
+const CODE = /^(WU|KD|LI|UC|GZ|BG|PQ|DS|PMIS)\b:?\s*(.*)$/;
+
+// "KD p.7" -> "Key Details, p.7"; "WU: The numbers" -> "Wadhwani Update, The numbers"; anything else unchanged.
+export function readableCite(cite: string): string {
+  const m = cite.trim().match(CODE);
+  if (!m) return cite.trim();
+  return m[2] ? `${SOURCE_NAMES[m[1]]}, ${m[2]}` : SOURCE_NAMES[m[1]];
+}
+
+// Turn [F23] markers into source markers people can read: [Key Details, p.7–8]. Same marker for repeats.
+// Source markers the model writes itself ([KD p.7], [WU: Seekers]) get the same names.
 export function renderMarkers(s: string, facts: Fact[]): string {
   const byId = new Map(facts.map((f) => [f.id, f]));
-  return s.replace(/\[((?:F\d{1,3})(?:\s*[,;]\s*F\d{1,3})*)\]/g, (_, ids: string) => {
-    const cites = [...new Set(ids.split(/\s*[,;]\s*/).flatMap((id) => (byId.get(id)?.cite ?? "").split(/;\s*/)).filter(Boolean))];
-    return cites.length ? `[${cites.join("; ")}]` : "";
-  });
+  return s
+    .replace(/\[((?:F\d{1,3})(?:\s*[,;]\s*F\d{1,3})*)\]/g, (_, ids: string) => {
+      const cites = [...new Set(ids.split(/\s*[,;]\s*/).flatMap((id) => (byId.get(id)?.cite ?? "").split(/;\s*/)).filter(Boolean))];
+      return cites.length ? `[${cites.map(readableCite).join("; ")}]` : "";
+    })
+    .replace(/\[((?:WU|KD|LI|UC|GZ|BG|PQ|DS|PMIS)\b[^\]]*)\](?!\()/g, (_, inner: string) => `[${inner.split(/;\s*/).map(readableCite).join("; ")}]`);
 }
 
 // Drop sentences that still fail after correction, keeping the rest of the reply intact.

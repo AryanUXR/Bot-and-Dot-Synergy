@@ -7,27 +7,29 @@ Generated from `facts.json` by the assistant's bake step. Do not edit by hand. E
 | Id | Figure | Also true for | Source | Topic |
 |---|---|---|---|---|
 | F1 | National employment portals listed 97 local jobs in Ghaziabad. |  | KD p.7 | jobs on national portals |
-| F2 | In Ghaziabad, fewer than 10% of MSMEs surfaced over 12,000 jobs, and 16,000 job seekers became visible. |  | KD p.7 | MSMEs surfaced jobs, job seekers visible |
-| F3 | Over 70% of applications went to opportunities within 5 km. *Note: KD gives no district; the GZ deck shows it for Ghaziabad.* | Across the pilots | KD p.7; GZ slide 9 | applications within 5 km, proximity |
-| F4 | Targeted placement drives converted at over 50%, against under 10% at broad job fairs. *Note: KD gives no district; the GZ deck shows it for Ghaziabad.* | Across the pilots | KD p.7; GZ slide 11 | targeted placement drives vs job fairs conversion, placement rate |
 | F5 | In Ghaziabad, MSMEs' time to hire fell from 2 weeks to 2 days, saving 80 productive hours per hire. |  | GZ slide 11 | time to hire, productive hours saved per hire |
 | F6 | During campaigns in Ghaziabad, the district administration saw high-intent seekers talk to the voice agent for 10 minutes or more. |  | KD p.5 | high-intent seekers talked to the voice agent for minutes, call length |
 | F7 | One MSME in Ghaziabad received ₹26 lakh after being made aware of relevant schemes and connected to a nearby service. |  | KD p.2 | MSME received money after being connected to schemes |
 | F8 | AIMO in Ghaziabad aimed to become the first 100% AI-enabled MSME association and brought 75 member businesses together with startups, NGOs and the district administration. |  | KD p.12 | AIMO members brought together |
 | F9 | At AIMO's gathering in Ghaziabad, around 40 members already employed women, one of them 200 among 500 workers. |  | KD p.12 | AIMO members employing women |
-| F10 | Once AIMO's demand was aggregated, a recruitment startup offered the first 20 MSMEs a 20% discount, shortlisting within 48 hours and a 90-day replacement guarantee. |  | KD p.12 | recruitment startup offer to MSMEs, discount, shortlisting |
 | F11 | More than half of the youth who called asked for something other than a job, naming over ten needs from counselling and skilling to higher education, entrepreneurship, capital and machines. *Note: KD gives no district; the GZ deck (about Ghaziabad) shows >50%.* | Across the pilots | KD p.8; GZ slide 10 | youth asked for something other than a job, needs beyond jobs |
+| F200 | In Ghaziabad, 14,640 youth have a live profile, 12,695 of them through the voice campaign, cumulative to 4 November 2026. |  | WU: The numbers | live profiles, voice campaign, latest counts |
+| F203 | In Ghaziabad, about 10% of MSMEs have surfaced 14,047 job openings, cumulative to 4 November 2026. |  | WU: The numbers | job openings, MSMEs, latest counts |
+| F206 | Ghaziabad went live in December 2025 and Dharwad in May 2025. | Hubli-Dharwad | WU: The numbers | go-live dates |
+| F207 | In Ghaziabad, voice brought in 87% of the youth with a live profile; the rest created theirs directly on the app. *Note: The Wadhwani Update's 47% for Dharwad does not match its own table (9,731 of 17,951), so Dharwad's share is left out; give Dharwad's counts (F201) instead.* |  | WU: Seekers | voice share of live profiles |
+| F211 | Fewer than 10% of Ghaziabad's MSMEs surfaced over 12,000 jobs, when national platforms showed 97. |  | WU: Employers and MSMEs | MSMEs surfaced jobs, national platforms |
 
 ## Hubli-Dharwad
 
 | Id | Figure | Also true for | Source | Topic |
 |---|---|---|---|---|
 | F20 | National job platforms showed just 4 local jobs in Hubli-Dharwad. |  | KD p.1; KD p.7 | jobs on national portals |
-| F21 | In Hubli-Dharwad, 16,000 jobs and 8,000 candidates are on the map, and one MSME association put nearly 900 jobs online in four hours. |  | KD p.7 | jobs and candidates on the map, association put jobs online in hours |
 | F22 | At one point, electrician vacancies outnumbered newly trained candidates by nearly 3 to 1, while trained youth were leaving for Bengaluru. *Note: KD does not name the district; youth leaving for Bengaluru points to Hubli-Dharwad. Say 'during the pilot' unless asked.* | Across the pilots | KD p.7 | electrician vacancies vs trained candidates |
 | F23 | In Hubli-Dharwad, applications rose 300% once the district itself promoted the AI voice number and QR codes, and inbound callers applied at twice the rate of those reached by cold calls. |  | KD p.7–8 | applications rose after the district promoted the voice number, inbound vs cold calls |
 | F24 | In Hubli-Dharwad, some factories start their first shift at 8:00 a.m. while the first buses from nearby areas arrive at 9:00 a.m. |  | KD p.8; KD p.17 | first shift times vs first buses, shift and bus mismatch |
-| F25 | Training organisations in Hubli-Dharwad cut mobilisation costs by up to 80%. |  | KD p.16 | training organisations mobilisation costs |
+| F201 | In Dharwad, 17,951 youth have a live profile, 9,731 of them through the voice campaign, cumulative to 4 November 2026. |  | WU: The numbers | live profiles, voice campaign, latest counts |
+| F204 | In Dharwad, about 10% of MSMEs have surfaced 21,265 job openings, cumulative to 4 November 2026. |  | WU: The numbers | job openings, MSMEs, latest counts |
+| F220 | In Hubli-Dharwad, one MSME association put nearly 900 jobs online in four hours. |  | KD p.7 | MSME association, jobs online |
 
 ## Across the pilots
 
@@ -42,6 +44,15 @@ Generated from `facts.json` by the assistant's bake step. Do not edit by hand. E
 | F36 | Technology accounts for around 30% of what it takes to reach scale; the other 70% goes into activating the local ecosystem. |  | KD p.17 | technology share of the work vs local ecosystem |
 | F37 | Local often means 2.5 to 3 km in one place and a travel time in another. |  | KD p.17 | what local means, km |
 | F38 | Across implementations, discovery time falls from over two weeks to under a day. |  | KD p.16 | discovery time for those serving local demand |
+| F202 | Across Ghaziabad and Dharwad together, 32,591 youth have a live profile, 22,426 of them through the voice campaign, cumulative to 4 November 2026. | Ghaziabad, Hubli-Dharwad | WU: The numbers | live profiles, voice campaign, latest counts, both districts |
+| F205 | Across Ghaziabad and Dharwad together, about 10% of MSMEs have surfaced 35,312 job openings, cumulative to 4 November 2026. | Ghaziabad, Hubli-Dharwad | WU: The numbers | job openings, MSMEs, latest counts, both districts |
+| F208 | In both Ghaziabad and Dharwad, over 70% of applications went to opportunities within 5 km of home. | Ghaziabad, Hubli-Dharwad | WU: Seekers | applications within 5 km, proximity |
+| F209 | Targeted drives for specific roles converted over 50% of candidates, against under 5% at broad job fairs, where typically 2 to 5% leave with a placement offer. |  | WU: Job starts and referrals | targeted placement drives against job fairs |
+| F210 | Training and counselling organisations in Ghaziabad and Dharwad cut mobilisation costs by over 80%, and discovery time fell from over two weeks to under a day. | Ghaziabad, Hubli-Dharwad | WU: Employers and MSMEs | mobilisation cost, discovery time, training organisations |
+| F212 | When an MSME association pooled the Blue Dots of its first 20 members, a startup offered a significant discount on shortlisting and placement, and shortlisting took under a day against over a week. |  | WU: Employers and MSMEs | aggregated demand, MSME association, shortlisting |
+| F214 | Head Held High, a partner foundation, reported six-month retention rising from about 30% to 72% as people were placed closer to home. |  | WU: Employers and MSMEs | retention, jobs near home |
+| F218 | The voice assistant searched for jobs within a 20 km radius, saved nothing without the caller's spoken consent, and capped calls at 15 minutes. |  | WU: Where AI, rules and staff came in | voice agent rules, job search radius, call length |
+| F219 | Reviewers listened to at least 50 calls a week and checked transcripts regularly; staff did not enter data during calls. |  | WU: Where AI, rules and staff came in | staff review of voice calls |
 
 ## Basti
 
@@ -81,6 +92,9 @@ Generated from `facts.json` by the assistant's bake step. Do not edit by hand. E
 | F100 | Uttar Pradesh is rolling the approach out across its 18 mandal headquarters, and the Ministry of Minority Affairs is extending it to PM-VIKAS candidates across 15 districts. |  | KD p.8 | UP mandal headquarters, PM-VIKAS districts |
 | F122 | Nearly 28% of new Global Capability Centres set up in 2023-24 were in Tier 2 cities. |  | KD p.16 | Global Capability Centres in Tier 2 cities |
 | F138 | Across Indian districts, service uptake is under 50% of its potential, women's labour-force participation is under 35%, scheme budget utilisation runs below 70%, and youth placement rates sit below 20%. |  | DS: Introduction | National gaps that local discovery addresses |
+| F215 | Uttar Pradesh, a state of 24 crore people, is taking the Blue Dots approach to scale, led by the state's Industries Department and linked to a skill training and employment zone scheme launched in October 2026. |  | WU: What it could mean at scale | Uttar Pradesh scale-up |
+| F216 | 88% of India's workforce works informally, mostly in local markets, and the working-age share of the population peaks around 2031. |  | WU: What it could mean at scale | informal workforce, demographic window |
+| F217 | India's 7.47 crore MSMEs generate about 31% of GDP yet employ fewer than five people each on average. |  | WU: What it could mean at scale | MSMEs, GDP, size |
 
 ## Blue Dots overall
 
@@ -112,6 +126,7 @@ Generated from `facts.json` by the assistant's bake step. Do not edit by hand. E
 | F111 | Baylink sourced gig workers within 2.5 km of the work location more cheaply and quickly, and they stayed longer. |  | KD p.14 | Baylink sourced gig workers within km |
 | F112 | Digital Labour Chowk found workers preferred opportunities within about 3 km of home. |  | KD p.14 | Digital Labour Chowk workers preferred opportunities within km |
 | F113 | NetPractice found internship offers with less than 30 minutes of travel were accepted, while those beyond it were not. |  | KD p.15 | NetPractice internships travel time minutes |
+| F213 | Caret Capital, a VC firm, is building an investment thesis for informal markets based on the Blue Dots approach, and funded 3 of the 12 startups that piloted on Blue Dots under an accelerator cohort. |  | WU: Employers and MSMEs | startup funding, investors, Caret Capital |
 
 ## Illustrative
 

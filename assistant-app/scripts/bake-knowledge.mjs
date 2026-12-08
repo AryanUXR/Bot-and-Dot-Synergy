@@ -15,6 +15,9 @@ const factsJson = path.join(repo, "counsel", "facts.json");
 if (fs.existsSync(factsJson)) {
   execFileSync(process.execPath, [path.join(repo, "counsel", "check_facts.mjs")], { stdio: "inherit" });
   const data = JSON.parse(fs.readFileSync(factsJson, "utf8"));
+  // Rows a newer source replaced (see superseded_by) stay in facts.json for the record, but the
+  // assistant never sees or cites them, so the reply checker rejects their old figures.
+  data.facts = data.facts.filter((f) => !f.superseded_by);
   const order = data.places;
   const lines = [
     "# Blue Dots facts table",
@@ -44,6 +47,13 @@ const FILES = [
   ["Counsel skill: how to answer and run the fit check", "counsel/SKILL.md"],
   ["Knowledge base: what EkStep's Blue Dots documents say", "counsel/knowledge.md"],
   ["Facts table: every figure, its place and its source", "counsel/facts.md"],
+  // The comms team's library (knowledge-base/): their Reference Index says which document to use for what.
+  ["Reference Index: which document covers what, and which figure to use", "knowledge-base/index.md"],
+  ["Wadhwani Update (WU): the latest counts, the voice agents, the open software", "knowledge-base/library/wadhwani-update.md"],
+  ["From Lagging to Leading Indicators (LI)", "knowledge-base/library/leading-indicators-note.md"],
+  ["Blue Dots Across Use Cases (UC): one concept note per colour", "knowledge-base/library/use-cases.md"],
+  ["Ghaziabad Future Ready deck (GZ), with speaker notes", "knowledge-base/library/ghaziabad-deck.md"],
+  ["Blue Dots Brand Guidelines (BG)", "knowledge-base/library/brand-guidelines.md"],
   ["The ten non-negotiables", "onboarding/non-negotiables.md"],
   ["How to write personas", "content/persona-writing-guide.md"],
   ["How to write dot data", "content/dot-data-guide.md"],

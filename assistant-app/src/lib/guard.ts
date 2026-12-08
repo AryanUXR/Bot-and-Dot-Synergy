@@ -103,6 +103,9 @@ function lastBoundary(s: string): number {
   const open = s.lastIndexOf("[") > s.lastIndexOf("]");
   for (const m of s.matchAll(re)) {
     const end = m.index + m[0].length;
+    // A colon inside a marker like [WU: Seekers] is not a boundary; cutting there splits the marker.
+    const upto = s.slice(0, m.index);
+    if (upto.lastIndexOf("[") > upto.lastIndexOf("]")) continue;
     const before = s.slice(Math.max(0, m.index - 4), m.index + 1);
     if (/\b(p|a\.m|p\.m|e\.g|i\.e|vs|no)\.$/i.test(before) || /\d\.$/.test(before) && /^\d/.test(s.slice(end + 1))) continue;
     if (end > best && end < s.length) best = end;
